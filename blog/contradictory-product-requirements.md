@@ -79,6 +79,15 @@ Because it reads criteria as well as titles, it can find "Keep access after canc
 
 It is a word match and nothing cleverer. There is no synonym table, so "entitlement" will not find "access". And a match only says two stories cover the same ground. Whether they contradict each other is still a question for the agent and then for you.
 
+<figure>
+  <video controls playsinline preload="none" width="1920" height="1200" data-proof-video="conflict"
+         poster="{{ site.baseurl }}/assets/video/proof-conflict-poster.jpg"
+         aria-label="A new story in Archflow Studio that overlaps one already shipped. Studio quotes the shipped criterion and the agent asks which rule wins.">
+    <source src="{{ site.baseurl }}/assets/video/proof-conflict.mp4" type="video/mp4">
+  </video>
+  <figcaption>A recorded run in Archflow Studio, 1:55. A new story overlaps one that already shipped, Studio quotes the shipped criterion, and the agent asks which rule wins. The demo project is a booking product, not the workspace example in this post.</figcaption>
+</figure>
+
 ### Then ask for the customer who gets two answers
 
 With or without Studio, ask for the conflict search explicitly before you detail the story:

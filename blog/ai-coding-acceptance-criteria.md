@@ -88,6 +88,15 @@ Then the build runs in a fixed order. The implementing roles write the code. The
 
 That reviewer did not write the code and does not start from the implementer's tests. It starts from the sentence you approved.
 
+<figure>
+  <video controls playsinline preload="none" width="1920" height="1200" data-proof-video="acceptance"
+         poster="{{ site.baseurl }}/assets/video/proof-acceptance-poster.jpg"
+         aria-label="A story in Archflow Studio whose tests pass. The acceptance reviewer rejects it and the blocking issues appear on the story card.">
+    <source src="{{ site.baseurl }}/assets/video/proof-acceptance.mp4" type="video/mp4">
+  </video>
+  <figcaption>A recorded run in Archflow Studio, 1:20. The tests pass and the reviewer rejects the story. I left one criterion unmet on purpose; the reviewer found it, and others I had not planted. The story is a booking reminder, not the export in this post.</figcaption>
+</figure>
+
 ## Read the report like a skeptic
 
 The verdict is one of three, and each calls for a different decision.

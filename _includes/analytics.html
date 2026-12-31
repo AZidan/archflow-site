@@ -43,6 +43,22 @@
       });
     });
 
+    // Which recordings get played, and which get watched to the end.
+    document.querySelectorAll('video[data-proof-video]').forEach(function (v) {
+      var name = v.getAttribute('data-proof-video');
+      v.addEventListener('play', function () { cap('demo_video_played', { page: page, video: name }); }, { once: true });
+      v.addEventListener('ended', function () { cap('demo_video_finished', { page: page, video: name }); }, { once: true });
+    });
+
+    // A pageview says the page opened; this says the reader reached its end.
+    // The "Keep reading" box sits directly under every article.
+    var end = document.querySelector('nav.more');
+    if (end && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es, io) {
+        if (es[0].isIntersecting) { cap('article_finished', { page: page }); io.disconnect(); }
+      }).observe(end);
+    }
+
     // Where readers go next: another guide or comparison, back to the site, or out.
     document.querySelectorAll('a[href]').forEach(function (a) {
       a.addEventListener('click', function () {

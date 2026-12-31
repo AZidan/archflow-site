@@ -96,10 +96,41 @@
     .brand { display: flex; align-items: center; gap: .625rem; text-decoration: none; }
     .brand img { width: 2rem; height: 2rem; }
     .brand span {
-      font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 600;
+      font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 400;
       color: rgb(var(--c-text)); letter-spacing: -.02em;
     }
     .nav-right { display: flex; align-items: center; gap: .5rem; }
+    /* The same header as the homepage (index.html is not run through Jekyll and
+       keeps its own Tailwind copy): keep the links, their order and the
+       breakpoints in step with #site-nav there. */
+    .nav-links { display: none; align-items: center; gap: .25rem; margin-right: .5rem; }
+    .nav-link.lg-only { display: none; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    @media (min-width: 1024px) { .nav-link.lg-only { display: block; } }
+    .nav-link[aria-current] { color: rgb(var(--c-text)); }
+    /* Phones: the link row is hidden, so a button opens the same links stacked. */
+    #menu-toggle {
+      background: none; border: 0; cursor: pointer; color: rgb(var(--c-text-2));
+      padding: .625rem; border-radius: .5rem; display: flex;
+    }
+    #menu-toggle:hover { color: rgb(var(--c-text)); background: rgb(var(--c-border) / .4); }
+    #menu-toggle .icon-close, #menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    #menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+    #mobile-menu { border-top: 1px solid var(--nav-border); padding: .5rem 1rem; max-height: 70vh; overflow-y: auto; }
+    #mobile-menu[hidden] { display: none; }
+    #mobile-menu .nav-link { display: block; font-size: 1rem; padding: .75rem; }
+    @media (min-width: 768px) { #menu-toggle, #mobile-menu { display: none; } }
+    .nav-cta {
+      padding: .5rem 1rem; border-radius: .5rem; font-size: .875rem; font-weight: 500;
+      text-decoration: none; white-space: nowrap;
+      background: rgb(var(--c-cta)); color: rgb(var(--c-cta-ink)); box-shadow: var(--btn-shadow);
+      transition: box-shadow .3s ease, transform .2s ease, background-color .2s ease;
+    }
+    .nav-cta:hover {
+      background: rgb(var(--c-cta-hover));
+      box-shadow: var(--btn-shadow-hover);
+      transform: translateY(-1px);
+    }
     .nav-link {
       color: rgb(var(--c-text-2)); text-decoration: none; font-size: .875rem;
       padding: .5rem .75rem; border-radius: .5rem; white-space: nowrap;
@@ -226,6 +257,48 @@
     .more ul { list-style: none; padding-left: 0; }
     .more-install { margin: .5rem 0 0; }
 
+    /* Blog home: featured posts as cards, the rest as rows. Each carries its
+       description and a "Read more", so the page is not a bare list of links. */
+    .posts { display: grid; gap: 1.5rem; margin: 2.5rem 0 1rem; }
+    @media (min-width: 40rem) { .posts { grid-template-columns: 1fr 1fr; } .post-lead { grid-column: 1 / -1; } }
+    .post-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: rgb(var(--c-card)); border: 1px solid rgb(var(--c-border) / .6); border-radius: .75rem;
+      transition: border-color .2s ease;
+    }
+    .post-card:hover { border-color: rgb(var(--c-accent) / .4); }
+    article .post-card > a { border-bottom: 0; }
+    .post-card img { display: block; width: 100%; height: auto; margin: 0; border: 0; border-radius: 0; border-bottom: 1px solid rgb(var(--c-border) / .6); }
+    .post-body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .post-kicker {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 .5rem;
+      color: rgb(var(--c-accent-text)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    article .post-title {
+      font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.3;
+      color: rgb(var(--c-text)); margin: 0 0 .5rem; padding: 0; border: 0;
+    }
+    .post-lead .post-title { font-size: 1.6rem; }
+    @media (min-width: 40rem) {
+      .post-lead { flex-direction: row; align-items: stretch; }
+      /* The card art carries its own title, so it is letterboxed on its own
+         navy rather than cropped. */
+      .post-lead > a { flex: 0 0 50%; display: flex; align-items: center; background: #11222a; border-right: 1px solid rgb(var(--c-border) / .6); }
+      .post-lead img { border-bottom: 0; }
+      .post-lead .post-body { justify-content: center; }
+      .post-lead .post-more { margin-top: 0; }
+    }
+    article .post-title a { color: inherit; text-decoration: none; border-bottom: 0; }
+    article .post-title a:hover { color: rgb(var(--c-accent-text)); }
+    .post-desc { margin: 0 0 1rem; font-size: .95rem; line-height: 1.6; }
+    .post-more { margin: auto 0 0; font-size: .9rem; font-weight: 500; }
+    .post-more a { text-decoration: none; }
+    .post-more a:hover { text-decoration: underline; }
+    .post-rows { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .post-rows li { padding: 1.25rem 0; margin: 0; border-top: 1px solid rgb(var(--c-border) / .5); }
+    .post-rows li:first-child { border-top: 0; padding-top: .25rem; }
+    .post-rows .post-title { font-size: 1.1rem; }
+
     footer {
       border-top: 1px solid rgb(var(--c-border) / .55); padding: 2rem 0;
       text-align: center; color: rgb(var(--c-text-3)); font-size: .875rem;
@@ -242,7 +315,15 @@
         <span>archflow</span>
       </a>
       <div class="nav-right">
-        <a class="nav-link" href="{{ site.baseurl }}/">← Back to site</a>
+        <div class="nav-links">
+          <a class="nav-link" href="{{ site.baseurl }}/">Home</a>
+          <a class="nav-link" href="{{ site.baseurl }}/#demos">Demos</a>
+          <a class="nav-link" href="{{ site.baseurl }}/#studio">Studio</a>
+          <a class="nav-link" href="{{ site.baseurl }}/#autopilot">Autopilot</a>
+          <a class="nav-link lg-only" href="{{ site.baseurl }}/#how-it-works">How it works</a>
+          <a class="nav-link" href="{{ site.baseurl }}/blog/"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+          <a class="nav-link lg-only" href="{{ site.baseurl }}/#objections">Questions</a>
+        </div>
         <button id="theme-toggle" type="button" aria-label="Switch theme">
           <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4"/>
@@ -252,7 +333,21 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
           </svg>
         </button>
+        <a class="nav-cta" href="{{ site.baseurl }}/#install">Install</a>
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-open" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="mobile-menu" hidden>
+      <a class="nav-link" href="{{ site.baseurl }}/">Home</a>
+      <a class="nav-link" href="{{ site.baseurl }}/#demos">Demos</a>
+      <a class="nav-link" href="{{ site.baseurl }}/#studio">Studio</a>
+      <a class="nav-link" href="{{ site.baseurl }}/#autopilot">Autopilot</a>
+      <a class="nav-link" href="{{ site.baseurl }}/#how-it-works">How it works</a>
+      <a class="nav-link" href="{{ site.baseurl }}/blog/" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a>
+      <a class="nav-link" href="{{ site.baseurl }}/#objections">Questions</a>
     </div>
   </nav>
 
@@ -289,15 +384,19 @@
           {%- endif %}{% endfor %}
           </ul>
         </div>
+        {%- comment %} The blog home already lists every post above, so the
+        hub omits its own column here rather than repeating the list. {% endcomment %}
+        {% unless page.blog_hub %}
         <div>
           <p class="more-label">Field notes</p>
           <ul>
-            {% unless page.blog_hub %}<li><a href="{{ site.baseurl }}/blog/">All field notes</a></li>{% endunless %}
+            <li><a href="{{ site.baseurl }}/blog/">All field notes</a></li>
             {% for p in others %}{% if p.published_on and p.url != page.url %}
             <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
             {% endif %}{% endfor %}
           </ul>
         </div>
+        {% endunless %}
       </div>
       <p class="more-install">Ready to try it? <a href="{{ site.baseurl }}/#install">Install Archflow</a>, free and MIT.</p>
     </nav>
@@ -312,6 +411,23 @@
   <script>
     const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
     const btn = document.getElementById('theme-toggle');
+
+    // Mobile menu. The section links are hidden below 768px, so without this a
+    // phone had no navigation at all. Closes on a link tap and on Escape.
+    (function () {
+      const btn = document.getElementById('menu-toggle'), menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      function set(open) {
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      btn.addEventListener('click', () => set(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    })();
+
     function activeTheme() {
       return document.documentElement.getAttribute('data-theme')
           || (prefersLight.matches ? 'light' : 'dark');

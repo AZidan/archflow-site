@@ -89,6 +89,15 @@ That moves the story into the active release and starts its branch. Check the pr
 
 During the build, the implementing roles work from the shared contract. The QA role and the acceptance reviewer then check the result against the three cases you wrote. The engineer reviewing the pull request can open the story and see what you meant.
 
+<figure>
+  <video controls playsinline preload="none" width="1920" height="1200" data-proof-video="contribute"
+         poster="{{ site.baseurl }}/assets/video/proof-contribute-poster.jpg"
+         aria-label="A small story started from Archflow Studio, built, failing QA once, fixed, accepted and left on a branch for review.">
+    <source src="{{ site.baseurl }}/assets/video/proof-contribute.mp4" type="video/mp4">
+  </video>
+  <figcaption>A recorded run in Archflow Studio, 1:56, on a demo project. A small story is started from the board, built, fails QA once, is fixed and accepted, and is left on a branch. Nothing is merged.</figcaption>
+</figure>
+
 ## What stays with people
 
 Archflow does not decide who is allowed to merge, and it does not enforce the scope you agreed with the engineer. Keep branch protection, code owners and deployment authority exactly as they are. The engineer still reviews the diff through the normal pull request.

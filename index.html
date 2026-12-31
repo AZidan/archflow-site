@@ -241,6 +241,8 @@
     nav.nav-scrolled { border-bottom-color: var(--nav-border-scrolled) !important; }
 
     /* Nav backdrop */
+    #menu-toggle .icon-close, #menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    #menu-toggle[aria-expanded="true"] .icon-close { display: block; }
     .nav-blur {
       backdrop-filter: blur(12px) saturate(180%);
       -webkit-backdrop-filter: blur(12px) saturate(180%);
@@ -340,9 +342,8 @@
   </script>
   <!-- ============================================ -->
   <!-- NAV                                                                     -->
-  <!-- Order follows the page: Studio and Autopilot are the two things nobody  -->
-  <!-- else has, so they lead; the mechanics ("How it works") come after the   -->
-  <!-- reader has seen what they produce.                                      -->
+  <!-- Order follows the page: what Archflow knows and checks comes first,     -->
+  <!-- then Studio and Autopilot, the two surfaces that show it.               -->
   <!-- ============================================ -->
   <nav id="site-nav" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-[var(--nav-bg)] border-b border-dark-700/50">
     <div class="max-w-container mx-auto px-6 h-16 flex items-center justify-between">
@@ -355,11 +356,13 @@
       <div class="flex items-center gap-1 sm:gap-2">
         <!-- Section quick links (hidden on small screens so the CTA stays dominant) -->
         <div class="hidden md:flex items-center gap-1 mr-2">
+          <a href="#" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Home</a>
+          <a href="#demos" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Demos</a>
           <a href="#studio" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Studio</a>
           <a href="#autopilot" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Autopilot</a>
-          <a href="#start" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg whitespace-nowrap hover:bg-dark-800/60 transition-colors duration-200">Where to start</a>
-          <a href="#how-it-works" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg whitespace-nowrap hover:bg-dark-800/60 transition-colors duration-200">How it works</a>
-          <!-- lg-only: the md row is full at "How it works". -->
+          <a href="#how-it-works" class="hidden lg:block px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg whitespace-nowrap hover:bg-dark-800/60 transition-colors duration-200">How it works</a>
+          <a href="blog/" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Blog</a>
+          <!-- "How it works" and "Questions" are lg-only: the md row is full without them. -->
           <a href="#objections" class="hidden lg:block px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Questions</a>
         </div>
         <!-- Theme toggle: follows the browser until the user overrides it -->
@@ -378,17 +381,34 @@
         <a href="#install" class="px-4 py-2 text-sm font-medium rounded-lg bg-accent-cta text-accent-ink font-600 btn-glow hover:bg-accent-cta-hover whitespace-nowrap">
           Install
         </a>
+
+        <!-- Menu button: phones only. The links above are hidden below md. -->
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden p-2.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-dark-700/40 transition-colors duration-200">
+          <svg class="icon-open" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
+    </div>
+    <!-- Keep these links in step with the row above and with _layouts/guide.html. -->
+    <div id="mobile-menu" hidden class="md:hidden border-t border-dark-700/50 px-4 py-2 max-h-[70vh] overflow-y-auto">
+      <a href="#" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Home</a>
+      <a href="#demos" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Demos</a>
+      <a href="#studio" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Studio</a>
+      <a href="#autopilot" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Autopilot</a>
+      <a href="#how-it-works" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">How it works</a>
+      <a href="blog/" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Blog</a>
+      <a href="#objections" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Questions</a>
     </div>
   </nav>
 
   <!-- ============================================ -->
   <!-- HERO                                                                    -->
-  <!-- Studio-first. The headline sells the surface (a board) because the      -->
-  <!-- board is the one thing on this page a reader can SEE; the outcome       -->
-  <!-- (a structured team) is the subhead's job. The release loop moved up     -->
-  <!-- here from #studio: it is the same frame the og:image shows, so a share  -->
-  <!-- and the landing agree.                                                  -->
+  <!-- Product-first. The headline says what the agent is missing (knowledge   -->
+  <!-- of this product); the subhead names the files that hold it and who      -->
+  <!-- confirms them. Studio is the surface that shows it and has its own      -->
+  <!-- section below. "Your coding agent, run from a board." is kept for a     -->
+  <!-- dedicated Studio page.                                                  -->
   <!-- ============================================ -->
   <section class="relative flex items-center justify-center pt-28 pb-10 overflow-hidden">
     <!-- Background layers -->
@@ -397,15 +417,16 @@
     <div class="relative max-w-container mx-auto px-6 py-14 md:py-16 text-center">
       <div class="fade-in">
         <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-accent/30 bg-accent/10">
-          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Archflow Studio</span>
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Open source</span>
           <span class="text-accent-light/60 text-xs" aria-hidden="true">&middot;</span>
-          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Beta</span>
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Spec-driven development</span>
         </div>
-        <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-800 leading-[1.08] tracking-tight mb-6 max-w-4xl mx-auto">
-          Your coding agent, run from a board.
+        <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-800 leading-[1.1] tracking-tight mb-6 max-w-4xl mx-auto">
+          Your AI knows how to code.
+          <span class="block text-accent-light">Give it the context of your product.</span>
         </h1>
         <p class="text-text-secondary text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-          Archflow is an open-source framework for spec-driven development. Studio turns your existing repo into a local board of releases and stories. Your plans and decisions stay in Git across sessions.
+          Archflow reads the repository you already have and drafts the plan it implies: a roadmap, a history of what shipped and an API contract. You confirm it, and it stays in Git for every session and every teammate.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button onclick="copyInstallCommands(this)" class="px-8 py-3.5 rounded-xl bg-accent-cta text-accent-ink font-600 font-heading font-600 text-base btn-glow hover:bg-accent-cta-hover inline-flex items-center gap-2">
@@ -426,8 +447,8 @@
               <div class="overflow-x-auto whitespace-nowrap"><span class="text-text-muted select-none">$ </span><span class="text-text-primary">npx archflow@latest install</span></div>
             </div>
           </div>
-          <p class="text-text-muted text-xs mt-2.5 leading-relaxed">
-            Then open Studio from your coding agent: <span class="font-mono text-accent-light">/archflow:studio</span> on Claude Code and Gemini CLI, <span class="font-mono text-accent-light">$archflow-studio</span> on Codex, <span class="font-mono text-accent-light">/archflow-studio</span> on Cursor, Copilot CLI and OpenCode. Runs the agent in-panel on Claude Code, and on OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API), OpenCode and any AGENTS.md + Agent Skills agent composes each prompt for you to paste into your own terminal session. Everything lands in your repo, so it travels with the project instead of your machine.
+          <p class="text-text-muted text-xs mt-2.5 leading-relaxed text-center">
+            Works with Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.
           </p>
         </div>
       </div>
@@ -479,7 +500,7 @@
         </div>
       </div>
       <p class="text-text-muted text-xs text-center mt-5 leading-relaxed max-w-2xl mx-auto">
-        Stacks Archflow has been used on include NestJS, Next.js, Frappe/ERPNext, FastAPI, Remix and Firebase. 17 agents, five gated phases plus an API contract gate, 6 coding agents.
+        Stacks Archflow has been used on include NestJS, Next.js, Frappe/ERPNext, FastAPI, Remix and Firebase.
         <a href="https://github.com/AZidan/archflow/tree/main/.archflow" target="_blank" rel="noopener" class="text-text-secondary hover:text-text-primary underline underline-offset-2">This repo runs on it too.</a>
       </p>
       <!-- Live star count. Its own line, hidden until the fetch resolves, so a
@@ -496,27 +517,108 @@
   </section>
 
   <!-- ============================================ -->
-  <!-- PROBLEM                                                                 -->
-  <!-- One section, not three. "Context gets lost" and "How it works" used to  -->
-  <!-- restate this before the reader had seen any product; the one concrete   -->
-  <!-- example from the cut section (a backend agent deciding design) lives    -->
-  <!-- here now.                                                               -->
+  <!-- DEMOS                                                                   -->
+  <!-- One player, four recorded runs. This replaced three text-heavy sections -->
+  <!-- (problem, understand, contribute): the tab is the claim, the recording  -->
+  <!-- is the proof, the link is the long form. Panels ship WITHOUT [hidden];  -->
+  <!-- script adds it, so no-JS shows all four. Self-hosted for now; swap the  -->
+  <!-- <video> for a click-to-load embed once the recordings are on YouTube.   -->
   <!-- ============================================ -->
-  <section class="relative py-14 md:py-20">
+  <section id="demos" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-12">
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
-          Vibe coding gets you to a demo. It doesn't get you to a product.
+          Same agent. Now it knows the product.
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Moving fast early is the right call. The trouble starts when the model hits a gap in what it knows. It doesn&rsquo;t stop; it fills the gap with whatever looks right, and those guesses compound. A backend agent makes a design decision. Tomorrow&rsquo;s session can&rsquo;t see yesterday&rsquo;s reasoning. The same bug gets fixed three different ways.
-        </p>
-        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-4">
-          Archflow closes the gaps before code is written, then keeps the answers where the next session can find them.
+          Four recorded runs in Archflow Studio, each under two minutes.
         </p>
       </div>
-      <div class="fade-in max-w-4xl mx-auto">
-        <img id="vs-diagram" src="vibecoding-vs-archflow.svg" alt="Vibe Coding vs Archflow: comparison showing how vibe coding loops through gaps and hallucinations while Archflow uses structured phases with human approval gates" class="w-full h-auto rounded-2xl border border-dark-700/40" />
+      <div class="fade-in grid lg:grid-cols-[20rem_1fr] gap-6 lg:gap-10 items-start">
+        <div role="tablist" aria-label="Recorded runs" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+          <button type="button" role="tab" id="demo-tab-design" aria-controls="demo-panel-design" aria-selected="true"
+                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
+            <span class="block font-heading text-base text-text-primary">A new screen that looks like your app</span>
+            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">Screens drawn from the project&rsquo;s own design system, and accepted by a person before the build.</span>
+          </button>
+          <button type="button" role="tab" id="demo-tab-conflict" aria-controls="demo-panel-conflict" aria-selected="false"
+                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
+            <span class="block font-heading text-base text-text-primary">A requirement that contradicts a shipped one</span>
+            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">Studio quotes the shipped criterion as the story is typed. The agent asks which rule wins before any code.</span>
+          </button>
+          <button type="button" role="tab" id="demo-tab-acceptance" aria-controls="demo-panel-acceptance" aria-selected="false"
+                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
+            <span class="block font-heading text-base text-text-primary">Tests pass. The reviewer says no.</span>
+            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</span>
+          </button>
+          <button type="button" role="tab" id="demo-tab-contribute" aria-controls="demo-panel-contribute" aria-selected="false"
+                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
+            <span class="block font-heading text-base text-text-primary">A change from the person who knows</span>
+            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">A PM or designer starts a small story from the board. Engineering gets a tested, reviewed branch.</span>
+          </button>
+        </div>
+        <div class="space-y-10 lg:space-y-0">
+          <div role="tabpanel" id="demo-panel-design" aria-labelledby="demo-tab-design" class="demo-panel">
+            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
+              <video class="w-full h-auto block" controls playsinline preload="none"
+                width="1920" height="1200" data-proof-video="design"
+                poster="assets/video/proof-design-poster.jpg"
+                aria-label="A story waiting on design in Archflow Studio. The agent draws its screens from the project's design system and a person accepts them.">
+                <source src="assets/video/proof-design.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">Screens drawn from the project&rsquo;s own design system, and accepted by a person before the build.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
+              <span></span>
+              <a href="blog/claude-code-design-system/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Make Claude Code follow your design system<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div role="tabpanel" id="demo-panel-conflict" aria-labelledby="demo-tab-conflict" class="demo-panel">
+            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
+              <video class="w-full h-auto block" controls playsinline preload="none"
+                width="1920" height="1200" data-proof-video="conflict"
+                poster="assets/video/proof-conflict-poster.jpg"
+                aria-label="A new story in Archflow Studio that overlaps one already shipped. Studio quotes the shipped criterion and the agent asks which rule wins.">
+                <source src="assets/video/proof-conflict.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">Studio quotes the shipped criterion as the story is typed. The agent asks which rule wins before any code.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
+              <span class="text-text-muted text-xs leading-relaxed">The first check is a word match, so it misses synonyms.</span>
+              <a href="blog/contradictory-product-requirements/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Find conflicting requirements before coding<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div role="tabpanel" id="demo-panel-acceptance" aria-labelledby="demo-tab-acceptance" class="demo-panel">
+            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
+              <video class="w-full h-auto block" controls playsinline preload="none"
+                width="1920" height="1200" data-proof-video="acceptance"
+                poster="assets/video/proof-acceptance-poster.jpg"
+                aria-label="A story in Archflow Studio whose tests pass. The acceptance reviewer rejects it and the blocking issues appear on the story card.">
+                <source src="assets/video/proof-acceptance.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
+              <span class="text-text-muted text-xs leading-relaxed">We left one criterion unmet on purpose. The reviewer found it, and more.</span>
+              <a href="blog/ai-coding-acceptance-criteria/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Catch missed acceptance criteria<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div role="tabpanel" id="demo-panel-contribute" aria-labelledby="demo-tab-contribute" class="demo-panel">
+            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
+              <video class="w-full h-auto block" controls playsinline preload="none"
+                width="1920" height="1200" data-proof-video="contribute"
+                poster="assets/video/proof-contribute-poster.jpg"
+                aria-label="A small story started from Archflow Studio, built, failing QA once, fixed, accepted and left on a branch for review.">
+                <source src="assets/video/proof-contribute.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">A PM or designer starts a small story from the board. Engineering gets a tested, reviewed branch.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
+              <span class="text-text-muted text-xs leading-relaxed">Nothing was merged. That stays with engineering.</span>
+              <a href="blog/product-managers-contribute-code/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How PMs can contribute code<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -524,95 +626,119 @@
   <div class="section-divider"></div>
 
   <!-- ============================================ -->
+  <!-- VERIFY                                                                  -->
+  <!-- The strongest argument on the page, and it used to be one line inside   -->
+  <!-- the Autopilot ledger. Four steps, one sentence each; the recording is   -->
+  <!-- the third tab above. No retrospective figures until that post is        -->
+  <!-- cleared to publish.                                                     -->
+  <!-- ============================================ -->
+  <section id="verify" class="relative py-14 md:py-20">
+    <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+          What happens after the AI says it&rsquo;s done?
+        </h2>
+        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+          Passing tests is step two of four.
+        </p>
+      </div>
+      <ol class="fade-in grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <li class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-5">
+          <div class="font-mono text-xs text-accent-light mb-3">01 &middot; build</div>
+          <h3 class="font-heading text-base text-text-primary mb-1.5">The story is built</h3>
+          <p class="text-text-secondary text-sm leading-relaxed">Against its acceptance criteria and the API contract.</p>
+        </li>
+        <li class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-5">
+          <div class="font-mono text-xs text-accent-light mb-3">02 &middot; qa-engineer</div>
+          <h3 class="font-heading text-base text-text-primary mb-1.5">Tests run</h3>
+          <p class="text-text-secondary text-sm leading-relaxed">Green tests prove the code does what the tests ask.</p>
+        </li>
+        <li class="rounded-xl border border-accent/40 bg-accent/10 p-5">
+          <div class="font-mono text-xs text-accent-light mb-3">03 &middot; pm-reviewer</div>
+          <h3 class="font-heading text-base text-text-primary mb-1.5">Each criterion is checked</h3>
+          <p class="text-text-secondary text-sm leading-relaxed">REJECTED sends it back with the gaps filed as issues.</p>
+        </li>
+        <li class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-5">
+          <div class="font-mono text-xs text-accent-light mb-3">04 &middot; you</div>
+          <h3 class="font-heading text-base text-text-primary mb-1.5">You approve</h3>
+          <p class="text-text-secondary text-sm leading-relaxed">Done and the merge to main are never the agent&rsquo;s call.</p>
+        </li>
+      </ol>
+      <p class="fade-in text-text-secondary text-base text-center mt-10 max-w-2xl mx-auto leading-relaxed">
+        <span class="text-text-primary font-medium">Does this take longer?</span> Sometimes. The fair clock stops at a change your team accepts.
+        <span class="block mt-2"><a href="blog/measure-ai-coding-productivity/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How to measure it<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></span>
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================ -->
   <!-- STUDIO                                                                  -->
-  <!-- Second on the page, straight after the problem: the board is the        -->
-  <!-- answer made visible. Host parity is stated, not implied: Studio runs on -->
-  <!-- every supported host; the agent runs in-panel on Claude Code and is     -->
-  <!-- forwarded to your own terminal session everywhere else. The card and    -->
-  <!-- the line under it both say so. No public roadmap order (S9-04 D7).      -->
+  <!-- The board is where the files above become visible. Host parity is       -->
+  <!-- stated, not implied (ADR-15): in-panel on Claude Code, your own         -->
+  <!-- terminal session everywhere else. Beta ships with its feedback link.    -->
+  <!-- No public roadmap order (S9-04 D7).                                     -->
   <!-- ============================================ -->
   <section id="studio" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
-      <div class="fade-in text-center mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
-          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Studio</span>
-          <span class="text-accent-light/60 text-xs" aria-hidden="true">&middot;</span>
-          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Beta</span>
+      <div class="fade-in grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+            <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Studio</span>
+            <span class="text-accent-light/60 text-xs" aria-hidden="true">&middot;</span>
+            <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Beta</span>
+          </div>
+          <h2 class="font-heading text-3xl md:text-4xl font-700 leading-tight tracking-tight">
+            The board is the interface. The repo is the state.
+          </h2>
+          <p class="text-text-secondary text-lg leading-relaxed mt-5">
+            <code class="font-mono text-base text-accent-light">/archflow:studio</code> opens a local board over the files in <span class="font-mono text-base text-text-primary">.archflow/</span>. Every card you move is a file your teammate can diff.
+          </p>
+          <ul class="space-y-3 mt-7">
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It sets itself up.</span> Point it at a folder and it onboards the project, or migrates an older one.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It runs your agent, or feeds it.</span> In its own panel on Claude Code. A ready-to-paste prompt on every other host.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It stays on your machine.</span> Bound to <span class="font-mono text-sm">127.0.0.1</span>. No account, no hosted service.</p>
+          </li>
+          </ul>
+          <p class="mt-7"><a href="guides/studio/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Full guide: using Archflow Studio<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></p>
         </div>
-        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
-          The board is the interface. The repo is the state.
-        </h2>
-        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          One command opens a local workspace over the files already in <span class="font-mono text-base text-text-primary">.archflow/</span>. The roadmap becomes a board, the release becomes a pipeline, and every card you move is a file your teammate can diff.
-        </p>
-      </div>
-
-      <div class="fade-in max-w-2xl mx-auto mb-10 text-center">
-        <code class="font-mono text-sm text-accent-light">/archflow:studio</code>
-      </div>
-
-      <!-- The chat panel, since the board itself is already in the hero. This
-           is the clip the "runs your host, or feeds it" card argues for. -->
-      <div class="fade-in max-w-3xl mx-auto mb-12">
         <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
           <video
-            id="studio-chat-video" data-video-autoplay
+            id="studio-loop-video" data-video-autoplay
             class="w-full h-auto block cursor-pointer"
             muted loop playsinline preload="none"
-            poster="assets/video/studio-idea-poster.jpg"
-            aria-label="An idea becoming a groomed story with acceptance criteria, in the Archflow Studio chat panel. Click to pause.">
-            <source src="assets/video/studio-idea.mp4" type="video/mp4">
+            poster="assets/video/studio-poster.jpg"
+            aria-label="The Archflow Studio release board, with stories moving through ready, in progress and done. Click to pause.">
+            <source src="assets/video/studio-loop.mp4" type="video/mp4">
           </video>
           <noscript>
-            <img src="assets/video/studio-idea-poster.jpg" alt="Archflow Studio chat panel grooming a story" width="1280" height="720" class="w-full h-auto block" />
+            <img src="assets/video/studio-poster.jpg" alt="The Archflow Studio release board" width="1200" height="750" class="w-full h-auto block" />
           </noscript>
         </div>
-        <p class="text-text-muted text-xs mt-2.5 text-center">An idea becoming a groomed story with acceptance criteria, in the chat panel.</p>
       </div>
-
-      <div class="fade-in max-w-4xl mx-auto grid md:grid-cols-3 gap-4">
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">It sets itself up</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Point it at a folder and Studio starts onboarding: in its own panel on Claude Code, in your terminal everywhere else. An older project gets a one-button migration to the current schema. Either way you land on a board, not a blank file.
-          </p>
-        </div>
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">Its chat runs your host, or feeds it</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            On Claude Code, Studio runs the agent in the panel, and if you opt in it can start from your running session&rsquo;s history, forked. On every other host it composes the prompt, spelled the way your host expects, and copies it for you to paste into the terminal session you already have open. Nothing runs behind your back; you see every prompt before it goes.
-          </p>
-        </div>
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">It runs on your machine</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Binds to <span class="font-mono text-xs">127.0.0.1</span> with an origin allowlist. No hosted service, no account. Your code and your credentials never leave the machine; only anonymous usage events do, and you can turn those off.
-          </p>
-        </div>
-      </div>
-      <!-- Parity, in one line. ADR-15: "the app must say this honestly instead
-           of implying parity". Update if in-panel support reaches another host. -->
-      <p class="fade-in text-text-muted text-xs text-center mt-5 max-w-2xl mx-auto">
-        Studio runs on every supported coding agent: in its own panel on Claude Code, and through your own terminal session on the rest.
-      </p>
-
-      <!-- Beta is doing RECRUITMENT here, not disclosure: it is there to pull in
-           early adopters who report back. A label with no channel recruits
-           nobody and just reads as "unfinished", so it ships with the ask and a
-           link. The "runs on your machine" card says what leaves (anonymous
-           usage events only); the detail and the opt-outs live here. -->
-      <p class="fade-in text-text-muted text-sm text-center mt-10 max-w-2xl mx-auto leading-relaxed">
-        It&rsquo;s marked beta because features are still landing, and because
-        <a href="https://github.com/AZidan/archflow/issues" target="_blank" rel="noopener"
-           class="text-accent-light hover:underline">what you tell us is missing</a> decides which land next.
-        Anonymous usage telemetry is on by default and never includes code, prompts, paths or project names;
+      <!-- The fine print, once, in one place: how each host opens Studio, and
+           what telemetry sends. Kept in full; it is disclosure, not copy. -->
+      <details class="fade-in max-w-3xl mx-auto mt-12 text-text-muted text-sm leading-relaxed">
+        <summary class="cursor-pointer text-center text-text-secondary hover:text-text-primary">Opening it on your coding agent, and what telemetry sends</summary>
+        <p class="mt-4">Then open Studio from your coding agent: <span class="font-mono text-accent-light">/archflow:studio</span> on Claude Code and Gemini CLI, <span class="font-mono text-accent-light">$archflow-studio</span> on Codex, <span class="font-mono text-accent-light">/archflow-studio</span> on Cursor, Copilot CLI and OpenCode. Runs the agent in-panel on Claude Code, and on OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API), OpenCode and any AGENTS.md + Agent Skills agent composes each prompt for you to paste into your own terminal session. Everything lands in your repo, so it travels with the project instead of your machine.</p>
+        <p class="mt-3">
+          It&rsquo;s marked beta because features are still landing, and
+          <a href="https://github.com/AZidan/archflow/issues" target="_blank" rel="noopener" class="text-accent-light hover:underline">what you tell us is missing</a> decides which land next.
+          Anonymous usage telemetry is on by default and never includes code, prompts, paths or project names;
         <span class="font-mono text-xs">/archflow:telemetry off</span> or <span class="font-mono text-xs">DO_NOT_TRACK=1</span> turns it off.
         <a href="https://github.com/AZidan/archflow/blob/main/SECURITY.md#telemetry" target="_blank" rel="noopener"
            class="text-accent-light hover:underline">What is sent</a>.
-      </p>
-      <p class="fade-in text-center mt-6">
-        <a href="guides/studio/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Full guide: using Archflow Studio<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-      </p>
+        </p>
+      </details>
     </div>
   </section>
 
@@ -623,68 +749,48 @@
   <!-- ============================================ -->
   <section id="autopilot" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
-      <div class="fade-in text-center mb-10">
-        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
-          Hand it the release. Go to sleep.
-        </h2>
-        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Autopilot asks you everything it can&rsquo;t decide alone up front (in one batch), then goes silent and builds story after story. One report in the morning.
-        </p>
-      </div>
-
-      <div class="fade-in max-w-3xl mx-auto mb-12">
-        <div class="rounded-2xl border border-accent/20 bg-accent/5 p-8 md:p-10">
-          <div class="font-mono text-sm text-accent-light mb-4">/archflow:autopilot</div>
-          <p class="text-text-secondary text-base leading-relaxed">
-            The interview comes first: product behaviour, trade-offs, anything irreversible, each as a question with real options to pick from. Your answers are <span class="text-text-primary font-500">written to a run ledger before any code moves</span>, so they survive the hours, and the context compactions, that follow.
+      <div class="fade-in grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div class="lg:order-2">
+          <h2 class="font-heading text-3xl md:text-4xl font-700 leading-tight tracking-tight">
+            Hand it the release. Go to sleep.
+          </h2>
+          <p class="text-text-secondary text-lg leading-relaxed mt-5">
+            <code class="font-mono text-base text-accent-light">/archflow:autopilot</code> asks what it can&rsquo;t decide alone, then builds story after story. One report in the morning.
           </p>
+          <ul class="space-y-3 mt-7">
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It asks before, not during.</span> Every blocker it can see, in one batch, written to a ledger before any code moves.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It parks, it never guesses.</span> A new decision at 3am parks that story, committed and unmerged. The run moves on.</p>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
+            <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It stops short of <span class="font-mono text-sm">main</span>.</span> One branch. No merge, no pull request, no deploy.</p>
+          </li>
+          </ul>
+          <p class="mt-7"><a href="guides/run-claude-code-overnight/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Full guide: running Claude Code overnight<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></p>
         </div>
-      </div>
-
-      <div class="fade-in max-w-4xl mx-auto grid md:grid-cols-3 gap-4 mb-10">
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">It asks before, not during</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Every blocker it can see in the queued stories gets asked while you&rsquo;re still awake. Nothing it could have looked up in the API contract or design artifacts becomes a question.
-          </p>
+        <div class="lg:order-1 min-w-0">
+          <p class="text-text-muted text-sm uppercase tracking-wider mb-4">What you wake up to</p>
+          <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6 font-mono text-xs leading-relaxed overflow-x-auto">
+            <!-- A real run from archflow-studio's own .archflow/autopilot/2026-09-17-1.yaml,
+                 abbreviated. Swap for a run with a parked story once one is published;
+                 a fabricated example reads as a mock to anyone who has seen the docs. -->
+            <div class="text-text-primary">Autopilot run 2026-09-17-1 (archflow-studio): 7 queued, 7 done, 0 parked</div>
+            <div class="text-text-muted mb-3">Branch: telemetry-autopilot (not merged to main). Decisions D1&ndash;D4 recorded before any code moved.</div>
+            <div class="text-accent-light">DONE</div>
+            <div class="text-text-secondary">&nbsp;&nbsp;[S15-01] Telemetry config and sender</div>
+            <div class="text-text-muted">&nbsp;&nbsp;&nbsp;&nbsp;qa-engineer PASS &middot; pm-reviewer REJECTED on I-2 (consent bypassed the replay gate) &middot; fixed &middot; ACCEPTED</div>
+            <div class="text-text-secondary">&nbsp;&nbsp;[S15-02] First-run notice and opt-out toggle &middot; ACCEPTED</div>
+            <div class="text-text-secondary">&nbsp;&nbsp;[S15-03] Lifecycle and action events &middot; ACCEPTED</div>
+            <div class="text-text-muted mb-3">&nbsp;&nbsp;&hellip; and the rest of the queue</div>
+            <div class="text-accent-light">WHEN A STORY PARKS</div>
+            <div class="text-text-muted">&nbsp;&nbsp;The open question and 2&ndash;4 candidate answers are written to the ledger. Work stays committed, unmerged. The run moves on.</div>
+          </div>
         </div>
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">It parks, it never guesses</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            A new decision at 3am doesn&rsquo;t stall the night or get answered for you. The story is parked with the open question, its work committed but unmerged, and the run moves on.
-          </p>
-        </div>
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6">
-          <h3 class="font-heading text-base font-600 text-text-primary mb-2">It stops short of <span class="font-mono text-sm">main</span></h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Everything lands on one branch. No merge to <span class="font-mono text-xs">main</span>, no pull request, no deploy, nothing that costs money. You review a night&rsquo;s work and merge it yourself.
-          </p>
-        </div>
-      </div>
-
-      <div class="fade-in max-w-2xl mx-auto">
-        <p class="text-text-muted text-sm uppercase tracking-wider mb-5 text-center">What you wake up to</p>
-        <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6 font-mono text-xs leading-relaxed overflow-x-auto">
-          <!-- A real run from archflow-studio's own .archflow/autopilot/2026-09-17-1.yaml,
-               abbreviated. Swap for a run with a parked story once one is published;
-               a fabricated example reads as a mock to anyone who has seen the docs. -->
-          <div class="text-text-primary">Autopilot run 2026-09-17-1 (archflow-studio): 7 queued, 7 done, 0 parked</div>
-          <div class="text-text-muted mb-3">Branch: telemetry-autopilot (not merged to main). Decisions D1&ndash;D4 recorded before any code moved.</div>
-          <div class="text-accent-light">DONE</div>
-          <div class="text-text-secondary">&nbsp;&nbsp;[S15-01] Telemetry config and sender</div>
-          <div class="text-text-muted">&nbsp;&nbsp;&nbsp;&nbsp;qa-engineer PASS &middot; pm-reviewer REJECTED on I-2 (consent bypassed the replay gate) &middot; fixed &middot; ACCEPTED</div>
-          <div class="text-text-secondary">&nbsp;&nbsp;[S15-02] First-run notice and opt-out toggle &middot; ACCEPTED</div>
-          <div class="text-text-secondary">&nbsp;&nbsp;[S15-03] Lifecycle and action events &middot; ACCEPTED</div>
-          <div class="text-text-muted mb-3">&nbsp;&nbsp;&hellip; and the rest of the queue</div>
-          <div class="text-accent-light">WHEN A STORY PARKS</div>
-          <div class="text-text-muted">&nbsp;&nbsp;The open question and 2&ndash;4 candidate answers are written to the ledger. Work stays committed, unmerged. The run moves on.</div>
-        </div>
-        <p class="text-text-muted text-sm leading-relaxed mt-6 pt-6 border-t border-dark-700/50">
-          A parked story blocks the release until you answer it: a release doesn&rsquo;t ship with an open product question inside it. <span class="font-mono text-xs text-accent-light">/archflow:autopilot resume</span> asks the open questions and builds what you answer, even after the run has finished.
-        </p>
-        <p class="text-center mt-6">
-          <a href="guides/run-claude-code-overnight/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Full guide: running Claude Code overnight<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-        </p>
       </div>
     </div>
   </section>
@@ -707,10 +813,7 @@
           Start from wherever you already are
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Most AI workflows assume you&rsquo;re starting from scratch. Archflow reads what exists before it plans anything. Pick whichever sounds like your repo.
-        </p>
-        <p class="text-text-muted text-sm leading-relaxed max-w-2xl mx-auto mt-3">
-          In Studio this is the first screen: point it at a folder and it starts the right one.
+          Archflow reads what exists before it plans anything. Pick the one that sounds like your repo.
         </p>
       </div>
 
@@ -814,56 +917,12 @@
           One agent per job. Files as handoffs. Phases as guardrails.
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Studio is a window onto a process that also runs fine from the terminal. Running on
-          <span class="text-text-primary font-500">1,100+ projects</span>, including this one: the
-          <code class="font-mono text-base text-text-primary">.archflow/</code> directory is in
-          <a href="https://github.com/AZidan/archflow/tree/main/.archflow" target="_blank" rel="noopener" class="text-accent-light hover:underline">this repo</a>.
+          Each phase names the problem it fixes and the agents that fix it. Nothing moves forward without your approval.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <!-- Card 1: Specialized Agents -->
-        <div class="fade-in card-glow rounded-2xl border border-dark-700/60 bg-dark-800/50 p-8">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
-            </svg>
-          </div>
-          <h3 class="font-heading text-xl font-600 text-text-primary mb-3">17 specialized agents</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Each scoped to one domain. A UX designer doesn&rsquo;t write backend code. An API engineer doesn&rsquo;t make design decisions. Each loads only what its own job needs, so no cross-contamination of concerns.
-          </p>
-        </div>
-
-        <!-- Card 2: File-Based Handoffs -->
-        <div class="fade-in card-glow rounded-2xl border border-dark-700/60 bg-dark-800/50 p-8" style="transition-delay: 0.1s;">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-            </svg>
-          </div>
-          <h3 class="font-heading text-xl font-600 text-text-primary mb-3">File-based handoffs</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Agents communicate through artifacts, not chat. The API contract is the single source of truth; frontend and backend build against the same spec. They diff in a pull request. Next month&rsquo;s session reads them too.
-          </p>
-        </div>
-
-        <!-- Card 3: Phase Gates -->
-        <div class="fade-in card-glow rounded-2xl border border-dark-700/60 bg-dark-800/50 p-8" style="transition-delay: 0.2s;">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-accent-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-            </svg>
-          </div>
-          <h3 class="font-heading text-xl font-600 text-text-primary mb-3">Phase gates</h3>
-          <p class="text-text-secondary text-sm leading-relaxed">
-            Five phases from strategy to launch, with the API contract as a gate between design and implementation. Nothing moves forward without your approval, and no story is done until its acceptance criteria are verified. No skipped steps, no autonomous decisions on what ships; even <a href="#autopilot" class="text-accent-light hover:underline">autopilot</a> stops short of <span class="font-mono text-xs">main</span>.
-          </p>
-        </div>
-      </div>
-
       <!-- Phase strip. id="phases" kept so old #phases links still land. -->
-      <div id="phases" class="fade-in max-w-4xl mx-auto mt-16 pt-12 border-t border-dark-700/40">
+      <div id="phases" class="fade-in max-w-4xl mx-auto">
         <p class="text-text-muted text-sm uppercase tracking-wider mb-6 text-center">What each phase actually fixes</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-5">
@@ -1120,6 +1179,52 @@
         </details>
 
       </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================ -->
+  <!-- BLOG                                                                    -->
+  <!-- Three posts: one perspective, one guide, one on evidence. Titles match  -->
+  <!-- the posts' own front matter; change them there first.                   -->
+  <!-- ============================================ -->
+  <section id="blog" class="relative py-14 md:py-20">
+    <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+          Working notes on building with coding agents
+        </h2>
+        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+          Worked examples of onboarding a codebase, keeping decisions across tools, and checking what an agent says it finished.
+        </p>
+      </div>
+      <div class="fade-in grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <a href="blog/why-i-built-archflow/" class="group rounded-xl border border-dark-700/60 bg-dark-800/50 overflow-hidden hover:border-accent/30 transition-colors duration-200">
+          <img src="assets/blog/why-i-built-archflow.png" alt="" width="1200" height="630" loading="lazy" class="w-full h-auto block border-b border-dark-700/60" />
+          <div class="p-5">
+            <h3 class="font-heading text-base font-600 text-text-primary mb-2 group-hover:text-accent-light transition-colors duration-200">Why I built Archflow</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">A designer adjusting an animation, a PM catching a contradiction and a long wait for code review.</p>
+          </div>
+        </a>
+        <a href="blog/prototype-is-not-a-spec/" class="group rounded-xl border border-dark-700/60 bg-dark-800/50 overflow-hidden hover:border-accent/30 transition-colors duration-200">
+          <img src="assets/blog/prototype-is-not-a-spec.png" alt="" width="1200" height="630" loading="lazy" class="w-full h-auto block border-b border-dark-700/60" />
+          <div class="p-5">
+            <h3 class="font-heading text-base font-600 text-text-primary mb-2 group-hover:text-accent-light transition-colors duration-200">Why a vibe-coded prototype is not a spec</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">One team replaced Figma with AI-generated HTML screens. Weeks later they were still finding gaps.</p>
+          </div>
+        </a>
+        <a href="blog/measure-ai-coding-productivity/" class="group rounded-xl border border-dark-700/60 bg-dark-800/50 overflow-hidden hover:border-accent/30 transition-colors duration-200">
+          <img src="assets/blog/measure-ai-coding-productivity.png" alt="" width="1200" height="630" loading="lazy" class="w-full h-auto block border-b border-dark-700/60" />
+          <div class="p-5">
+            <h3 class="font-heading text-base font-600 text-text-primary mb-2 group-hover:text-accent-light transition-colors duration-200">How to measure AI coding productivity beyond speed</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">An engineer told me Archflow took longer and produced better work. Measure that trade with two clocks.</p>
+          </div>
+        </a>
+      </div>
+      <p class="fade-in text-center mt-8">
+        <a href="blog/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">All posts<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+      </p>
     </div>
   </section>
 
@@ -1382,6 +1487,56 @@
           { threshold: 0.4 }
         ).observe(video);
       });
+    })();
+
+    // Mobile menu. The section links are hidden below 768px, so without this a
+    // phone had no navigation at all. Closes on a link tap and on Escape.
+    (function () {
+      const btn = document.getElementById('menu-toggle'), menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      function set(open) {
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      btn.addEventListener('click', () => set(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+    })();
+
+    // ============================================================
+    // Demo player: four recorded runs behind one tablist. Panels are visible
+    // in the markup and hidden here, so the page still shows all four without
+    // script. Switching pauses whatever was playing.
+    // ============================================================
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.demo-tab'));
+      if (!tabs.length) return;
+      const panelOf = (t) => document.getElementById(t.getAttribute('aria-controls'));
+      function select(tab, focus) {
+        tabs.forEach((t) => {
+          const on = t === tab, panel = panelOf(t);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panel.hidden = !on;
+          if (!on) panel.querySelectorAll('video').forEach((v) => v.pause());
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => {
+          select(t);
+          try { posthog.capture('demo_tab_selected', { demo: t.id.replace('demo-tab-', '') }); } catch (e) {}
+        });
+        t.addEventListener('keydown', (e) => {
+          const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          select(tabs[(i + d + tabs.length) % tabs.length], true);
+        });
+      });
+      select(tabs[0]);
     })();
 
     // ============================================================
@@ -1688,6 +1843,14 @@
       // 6. Did the Studio demo actually get watched?
       var sv = document.getElementById('studio-video');
       if (sv) sv.addEventListener('play', function () { cap('studio_video_played'); }, { once: true });
+
+      // The four recorded runs in #demos: which get played, which get finished.
+      // Same event names as _includes/analytics.html, so posts and homepage chart together.
+      document.querySelectorAll('video[data-proof-video]').forEach(function (v) {
+        var name = v.getAttribute('data-proof-video');
+        v.addEventListener('play', function () { cap('demo_video_played', { page: '/', video: name }); }, { once: true });
+        v.addEventListener('ended', function () { cap('demo_video_finished', { page: '/', video: name }); }, { once: true });
+      });
 
       // 7. Did the onboarding demo get watched? This is the wedge; if nobody
       //    presses play on it, the positioning is not landing.

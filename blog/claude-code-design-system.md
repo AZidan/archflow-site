@@ -95,6 +95,15 @@ If the story is in the active release and needs design, run the design command w
 
 The ID matters. With no argument the command shows the project's current design system. With a story ID it sends the story and its criteria to the UX designer role, which writes its proposal under `design-artifacts/S4-07/`.
 
+<figure>
+  <video controls playsinline preload="none" width="1920" height="1200" data-proof-video="design"
+         poster="{{ site.baseurl }}/assets/video/proof-design-poster.jpg"
+         aria-label="A story waiting on design in Archflow Studio. The agent draws its screens from the project's design system and a person accepts them.">
+    <source src="{{ site.baseurl }}/assets/video/proof-design.mp4" type="video/mp4">
+  </video>
+  <figcaption>A recorded run in Archflow Studio, 1:27. A story waiting on design gets its screens from the project&rsquo;s own design system, and a person accepts them. The demo project is a booking product, so the story and its ID differ from the example here.</figcaption>
+</figure>
+
 Two things to know. In quick mode, story design gates are recorded without blocking, so the command tells you the step is not required and offers to run a design pass anyway. And a static proposal shows endpoints, not motion. If you only see the success state, choose "Request changes" and ask for the failed update before you accept.
 
 After you accept, the approved design informs the build, and the QA and code review roles check the result against the design system. You still need a running preview to judge how the interaction feels.
