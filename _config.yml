@@ -1,0 +1,28 @@
+# GitHub Pages / Jekyll config for the Archflow site (served from the root of this repository).
+#
+# Jekyll only PROCESSES files that have YAML front matter — that's the three
+# guides. index.html has none, so it is copied verbatim and the landing page
+# is completely unaffected by this file.
+
+title: Archflow
+description: Spec-driven development for Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI and OpenCode.
+url: https://archflowai.dev
+baseurl: ""
+
+# No theme gem. The guides use _layouts/guide.html, which shares
+# assets/theme.css with the landing page so the palette cannot drift.
+plugins: []
+
+# Everything at the root of this repository is published unless it is listed
+# here. Listed one by one on purpose: a bare "*.md" glob is unsafe, because
+# Ruby's fnmatch lets * cross "/" and it would swallow guides/*.md too.
+exclude:
+  # local preview toolchain, never part of the published site
+  - vendor
+  - .bundle
+  - Gemfile
+  - Gemfile.lock
+  # repository files, not site pages
+  - README.md
+  - LICENSE
+  - tests

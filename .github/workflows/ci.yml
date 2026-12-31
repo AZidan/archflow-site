@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Three tests compare the site with the plugin: the commands it ships and
+      # its version. The plugin lives in its own repository.
+      - uses: actions/checkout@v4
+        with:
+          repository: AZidan/archflow
+          path: .archflow-plugin
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pytest pyyaml
+
+      - name: Site checks
+        env:
+          ARCHFLOW_REPO: ${{ github.workspace }}/.archflow-plugin
+        run: python -m pytest tests -q
