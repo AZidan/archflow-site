@@ -8,7 +8,7 @@ permalink: /blog/onboard-ai-large-codebase/
 image: /assets/blog/onboard-ai-large-codebase.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-11-27
 ---
 
 A repository summary can name every service correctly and still send you to the wrong file to fix a bug.

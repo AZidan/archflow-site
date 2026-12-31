@@ -8,7 +8,7 @@ permalink: /blog/product-managers-contribute-code/
 image: /assets/blog/product-managers-contribute-code.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-18
 ---
 
 The word to listen for in a stakeholder interview is "except".

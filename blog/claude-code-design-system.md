@@ -8,7 +8,7 @@ permalink: /blog/claude-code-design-system/
 image: /assets/blog/claude-code-design-system.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-01
 ---
 
 The quickest way to spot a generated page inside an established app is to interact with it. Change the default item in a list and watch. Does the badge move at once, or wait for the server? If the request fails, does the old badge come back?

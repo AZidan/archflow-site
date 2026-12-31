@@ -8,7 +8,7 @@ permalink: /blog/prototype-is-not-a-spec/
 image: /assets/blog/prototype-is-not-a-spec.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-15
 ---
 
 One team told me about a change they made while they were moving to AI tools. Their designers stopped handing over Figma files. They used Claude Code to build the screens as HTML and gave the engineers the HTML.

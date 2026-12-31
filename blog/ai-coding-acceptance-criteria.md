@@ -8,7 +8,7 @@ permalink: /blog/ai-coding-acceptance-criteria/
 image: /assets/blog/ai-coding-acceptance-criteria.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-11
 ---
 
 Your coding agent says: "Export implemented. Tests pass." You click Download and a CSV opens. Do you accept the story?

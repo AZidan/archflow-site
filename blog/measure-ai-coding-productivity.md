@@ -8,7 +8,7 @@ permalink: /blog/measure-ai-coding-productivity/
 image: /assets/blog/measure-ai-coding-productivity.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-30
 ---
 
 An engineer who used Archflow told me that finishing a story took longer than it did with Claude Code alone. They also thought the result was much better.

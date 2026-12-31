@@ -8,7 +8,7 @@ permalink: /blog/claude-code-to-codex/
 image: /assets/blog/claude-code-to-codex.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-08
 ---
 
 A diff tells Codex that Claude Code added a retry button. It does not tell Codex why the team rejected automatic retry.

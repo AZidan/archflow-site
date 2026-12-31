@@ -8,7 +8,7 @@ permalink: /blog/why-i-built-archflow/
 image: /assets/blog/why-i-built-archflow.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-11-24
 ---
 
 Before Archflow had a name, I called the idea *not-a-vibe*.

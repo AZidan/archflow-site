@@ -8,7 +8,7 @@ permalink: /blog/contradictory-product-requirements/
 image: /assets/blog/contradictory-product-requirements.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-04
 ---
 
 A member pays for a personal plan, joins a company workspace, and is removed from the company two weeks before the personal plan expires. Can they sign in tomorrow?

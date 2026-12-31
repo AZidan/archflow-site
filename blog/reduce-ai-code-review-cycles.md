@@ -8,7 +8,7 @@ permalink: /blog/reduce-ai-code-review-cycles/
 image: /assets/blog/reduce-ai-code-review-cycles.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-26
 ---
 
 The reviewer asks whether a setting survives a refresh. The author attaches a screenshot of the success message. The reviewer asks again. The author links a passing component test. On reload, the setting still disappears.

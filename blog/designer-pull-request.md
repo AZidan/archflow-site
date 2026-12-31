@@ -8,7 +8,7 @@ permalink: /blog/designer-pull-request/
 image: /assets/blog/designer-pull-request.png
 image_width: 1200
 image_height: 630
-published_on: 2027-01-05
+published_on: 2026-12-22
 ---
 
 A drawer can look perfect in a recording and feel wrong under your thumb. Open it and close it again before the animation finishes, and you will know.
