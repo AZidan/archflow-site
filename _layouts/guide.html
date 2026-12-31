@@ -44,7 +44,8 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "{% if page.blog_hub %}CollectionPage{% elsif page.published_on %}BlogPosting{% else %}TechArticle{% endif %}",
+    {% if page.published_on %}"datePublished": {{ page.published_on | jsonify }},{% endif %}
     "headline": {{ page.heading | default: page.title | jsonify }},
     "description": {{ page.description | jsonify }},
     "url": {{ site.url | append: site.baseurl | append: page.url | jsonify }},
@@ -262,13 +263,14 @@
     <div class="eyebrow">{{ page.eyebrow | default: "Guide" }}</div>
     <h1>{{ page.heading | default: page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% if page.published_on %}<p>Published <time datetime="{{ page.published_on }}">{{ page.published_on | date: "%B %-d, %Y" }}</time></p>{% endif %}
     {{ content }}
 
     <!-- Every guide and comparison links to every other one and to install, so no
          page is a dead end and search engines can reach each page from any of
          them. Built from site.pages, so a new page joins the list by itself. -->
     {%- assign others = site.pages | where: "layout", "guide" | sort: "title" %}
-    <nav class="more" aria-label="More guides and comparisons">
+    <nav class="more" aria-label="More guides, comparisons and articles">
       <h2>Keep reading</h2>
       <div class="more-cols">
         <div>
@@ -285,6 +287,15 @@
           {%- for p in others %}{% if p.url != page.url and p.url contains "/compare/" %}
             <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
           {%- endif %}{% endfor %}
+          </ul>
+        </div>
+        <div>
+          <p class="more-label">Field notes</p>
+          <ul>
+            {% unless page.blog_hub %}<li><a href="{{ site.baseurl }}/blog/">All field notes</a></li>{% endunless %}
+            {% for p in others %}{% if p.published_on and p.url != page.url %}
+            <li><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a></li>
+            {% endif %}{% endfor %}
           </ul>
         </div>
       </div>

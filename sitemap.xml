@@ -107,4 +107,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url><loc>https://archflowai.dev/blog/claude-code-design-system/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/product-managers-contribute-code/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/ai-coding-acceptance-criteria/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/contradictory-product-requirements/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/claude-code-to-codex/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/onboard-ai-large-codebase/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/measure-ai-coding-productivity/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/reduce-ai-code-review-cycles/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/designer-pull-request/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/why-i-built-archflow/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/prototype-is-not-a-spec/</loc><lastmod>2027-01-05</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/</loc><lastmod>2027-01-05</lastmod></url>
 </urlset>
