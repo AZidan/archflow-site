@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents</title>
-  <meta name="description" content="Turn an existing repository into a roadmap, stories and API contracts. Manage AI coding agents from a local board with Archflow Studio.">
-  <meta property="og:title" content="Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents">
-  <meta property="og:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
+  <title>Archflow – Spec-Driven Development for Claude Code &amp; Codex</title>
+  <meta name="description" content="Give your AI coding agent the context of your product. Archflow turns an existing repository into a roadmap, stories and an API contract, kept in Git.">
+  <meta property="og:title" content="Archflow – Spec-Driven Development for Claude Code &amp; Codex">
+  <meta property="og:description" content="Archflow reads the repository you already have and drafts a roadmap, a history of what shipped and an API contract. You confirm it and it stays in Git. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://archflowai.dev">
   <!-- Wide card carrying the product, not the mark: a launch share should show
@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://archflowai.dev/assets/video/studio-poster.jpg">
   <meta name="twitter:image:alt" content="Archflow Studio: a release board with stories moving through ready, in progress and done">
-  <meta name="twitter:title" content="Archflow – Spec-Driven Development for Claude Code, Codex &amp; AI Coding Agents">
-  <meta name="twitter:description" content="A repo becomes a roadmap, releases and stories; 17 specialized agents work through them, handing off as files in your repo. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
+  <meta name="twitter:title" content="Archflow – Spec-Driven Development for Claude Code &amp; Codex">
+  <meta name="twitter:description" content="Archflow reads the repository you already have and drafts a roadmap, a history of what shipped and an API contract. You confirm it and it stays in Git. Runs on Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor, Gemini CLI (enterprise/API) and OpenCode.">
   <!-- Canonical: azidan.github.io/archflow/ redirects here (GitHub serves that as a
        302, checked 2026-12-11, and the repo cannot change it), and Google still has
        the old URL indexed. This tag is what consolidates the two. -->
@@ -426,7 +426,7 @@
           <span class="block text-accent-light">Give it the context of your product.</span>
         </h1>
         <p class="text-text-secondary text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-          Archflow reads the repository you already have and drafts the plan it implies: a roadmap, a history of what shipped and an API contract. You confirm it, and it stays in Git for every session and every teammate.
+          Archflow reads the repository you already have and drafts its roadmap, API contract and design system for you to confirm. Specialized agents build each story from those files, and a separate reviewer checks the result before you approve it.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button onclick="copyInstallCommands(this)" class="px-8 py-3.5 rounded-xl bg-accent-cta text-accent-ink font-600 font-heading font-600 text-base btn-glow hover:bg-accent-cta-hover inline-flex items-center gap-2">
@@ -527,16 +527,24 @@
   <section id="demos" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Demos</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
           Same agent. Now it knows the product.
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Four recorded runs in Archflow Studio, each under two minutes.
+          A coding agent fills every gap in what it knows with a guess, and tomorrow&rsquo;s session can&rsquo;t see today&rsquo;s reasoning. Four recorded runs show what changes when the answers are in your repo.
         </p>
       </div>
       <div class="fade-in grid lg:grid-cols-[20rem_1fr] gap-6 lg:gap-10 items-start">
         <div role="tablist" aria-label="Recorded runs" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
-          <button type="button" role="tab" id="demo-tab-design" aria-controls="demo-panel-design" aria-selected="true"
+          <button type="button" role="tab" id="demo-tab-acceptance" aria-controls="demo-panel-acceptance" aria-selected="true"
+                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
+            <span class="block font-heading text-base text-text-primary">Tests pass. The reviewer says no.</span>
+            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</span>
+          </button>
+          <button type="button" role="tab" id="demo-tab-design" aria-controls="demo-panel-design" aria-selected="false"
                   class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
             <span class="block font-heading text-base text-text-primary">A new screen that looks like your app</span>
             <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">Screens drawn from the project&rsquo;s own design system, and accepted by a person before the build.</span>
@@ -546,11 +554,6 @@
             <span class="block font-heading text-base text-text-primary">A requirement that contradicts a shipped one</span>
             <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">Studio quotes the shipped criterion as the story is typed. The agent asks which rule wins before any code.</span>
           </button>
-          <button type="button" role="tab" id="demo-tab-acceptance" aria-controls="demo-panel-acceptance" aria-selected="false"
-                  class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
-            <span class="block font-heading text-base text-text-primary">Tests pass. The reviewer says no.</span>
-            <span class="hidden lg:block text-sm text-text-secondary mt-1.5 leading-relaxed">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</span>
-          </button>
           <button type="button" role="tab" id="demo-tab-contribute" aria-controls="demo-panel-contribute" aria-selected="false"
                   class="demo-tab flex-shrink-0 w-64 lg:w-full text-left rounded-xl border border-dark-700/60 lg:border-transparent px-5 py-3.5 cursor-pointer hover:bg-dark-800/60 aria-selected:border-accent/40 aria-selected:bg-accent/10 transition-colors duration-200">
             <span class="block font-heading text-base text-text-primary">A change from the person who knows</span>
@@ -558,6 +561,21 @@
           </button>
         </div>
         <div class="space-y-10 lg:space-y-0">
+          <div role="tabpanel" id="demo-panel-acceptance" aria-labelledby="demo-tab-acceptance" class="demo-panel">
+            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
+              <video class="w-full h-auto block" controls playsinline preload="none"
+                width="1920" height="1200" data-proof-video="acceptance"
+                poster="assets/video/proof-acceptance-poster.jpg"
+                aria-label="A story in Archflow Studio whose tests pass. The acceptance reviewer rejects it and the blocking issues appear on the story card.">
+                <source src="assets/video/proof-acceptance.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
+              <span class="text-text-muted text-xs leading-relaxed">We left one criterion unmet on purpose. The reviewer found it, and more.</span>
+              <a href="blog/ai-coding-acceptance-criteria/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Catch missed acceptance criteria<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
           <div role="tabpanel" id="demo-panel-design" aria-labelledby="demo-tab-design" class="demo-panel">
             <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
               <video class="w-full h-auto block" controls playsinline preload="none"
@@ -586,21 +604,6 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
               <span class="text-text-muted text-xs leading-relaxed">The first check is a word match, so it misses synonyms.</span>
               <a href="blog/contradictory-product-requirements/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Find conflicting requirements before coding<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-            </div>
-          </div>
-          <div role="tabpanel" id="demo-panel-acceptance" aria-labelledby="demo-tab-acceptance" class="demo-panel">
-            <div class="relative rounded-xl overflow-hidden border border-dark-700/60 shadow-2xl">
-              <video class="w-full h-auto block" controls playsinline preload="none"
-                width="1920" height="1200" data-proof-video="acceptance"
-                poster="assets/video/proof-acceptance-poster.jpg"
-                aria-label="A story in Archflow Studio whose tests pass. The acceptance reviewer rejects it and the blocking issues appear on the story card.">
-                <source src="assets/video/proof-acceptance.mp4" type="video/mp4">
-              </video>
-            </div>
-            <p class="lg:hidden text-text-secondary text-sm leading-relaxed mt-4">A second agent checks each acceptance criterion, rejects the story and files the gaps as issues.</p>
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-4">
-              <span class="text-text-muted text-xs leading-relaxed">We left one criterion unmet on purpose. The reviewer found it, and more.</span>
-              <a href="blog/ai-coding-acceptance-criteria/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Catch missed acceptance criteria<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
             </div>
           </div>
           <div role="tabpanel" id="demo-panel-contribute" aria-labelledby="demo-tab-contribute" class="demo-panel">
@@ -635,6 +638,9 @@
   <section id="verify" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Verification</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
           What happens after the AI says it&rsquo;s done?
         </h2>
@@ -682,20 +688,22 @@
   <!-- ============================================ -->
   <section id="studio" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+        <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Studio</span>
+        <span class="text-accent-light/60 text-xs" aria-hidden="true">&middot;</span>
+        <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Beta</span>
+      </div>
+      <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+        The board is the interface. The repo is the state.
+      </h2>
+      <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+        <code class="font-mono text-base text-accent-light">/archflow:studio</code> opens a local board over the files in <span class="font-mono text-base text-text-primary">.archflow/</span>. Every card you move is a file your teammate can diff.
+      </p>
+      </div>
       <div class="fade-in grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-14 items-center">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
-            <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Studio</span>
-            <span class="text-accent-light/60 text-xs" aria-hidden="true">&middot;</span>
-            <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Beta</span>
-          </div>
-          <h2 class="font-heading text-3xl md:text-4xl font-700 leading-tight tracking-tight">
-            The board is the interface. The repo is the state.
-          </h2>
-          <p class="text-text-secondary text-lg leading-relaxed mt-5">
-            <code class="font-mono text-base text-accent-light">/archflow:studio</code> opens a local board over the files in <span class="font-mono text-base text-text-primary">.archflow/</span>. Every card you move is a file your teammate can diff.
-          </p>
-          <ul class="space-y-3 mt-7">
+          <ul class="space-y-3">
           <li class="flex gap-4">
             <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
             <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It sets itself up.</span> Point it at a folder and it onboards the project, or migrates an older one.</p>
@@ -745,19 +753,65 @@
   <div class="section-divider"></div>
 
   <!-- ============================================ -->
+  <!-- CONTRIBUTE                                                              -->
+  <!-- Three lines, not three pages: there are no customer accounts to fill    -->
+  <!-- audience pages yet. The recording is the fourth tab in #demos. Every    -->
+  <!-- claim here ends at engineering review.                                  -->
+  <!-- ============================================ -->
+  <section id="contribute" class="relative py-14 md:py-20">
+    <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Contribute</span>
+        </div>
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+          Let the person who knows make the change.
+        </h2>
+        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+          The plan, the contract and the design system are in the repo, so the work is no longer only an engineer&rsquo;s to start.
+        </p>
+      </div>
+      <div class="fade-in grid md:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto">
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Product managers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Write the criteria, see where they collide with what shipped, and take a scoped change to a reviewable branch.</p>
+          <a href="blog/product-managers-contribute-code/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How PMs can contribute code<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Designers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Fix the interaction in the real app, inside the design system the repo already follows.</p>
+          <a href="blog/designer-pull-request/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">A designer&rsquo;s first pull request<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Engineers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Review a branch that arrives with its story, its test results and its acceptance report. The merge stays yours.</p>
+          <a href="blog/reduce-ai-code-review-cycles/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Reduce AI code review cycles<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================ -->
   <!-- AUTOPILOT -->
   <!-- ============================================ -->
   <section id="autopilot" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Autopilot</span>
+        </div>
+      <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+        Hand it the release. Go to sleep.
+      </h2>
+      <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+        <code class="font-mono text-base text-accent-light">/archflow:autopilot</code> asks what it can&rsquo;t decide alone, then builds story after story. One report in the morning.
+      </p>
+      </div>
       <div class="fade-in grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <div class="lg:order-2">
-          <h2 class="font-heading text-3xl md:text-4xl font-700 leading-tight tracking-tight">
-            Hand it the release. Go to sleep.
-          </h2>
-          <p class="text-text-secondary text-lg leading-relaxed mt-5">
-            <code class="font-mono text-base text-accent-light">/archflow:autopilot</code> asks what it can&rsquo;t decide alone, then builds story after story. One report in the morning.
-          </p>
-          <ul class="space-y-3 mt-7">
+        <div>
+          <ul class="space-y-3">
           <li class="flex gap-4">
             <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
             <p class="text-text-secondary text-base leading-relaxed"><span class="text-text-primary font-medium">It asks before, not during.</span> Every blocker it can see, in one batch, written to a ledger before any code moves.</p>
@@ -773,7 +827,7 @@
           </ul>
           <p class="mt-7"><a href="guides/run-claude-code-overnight/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Full guide: running Claude Code overnight<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></p>
         </div>
-        <div class="lg:order-1 min-w-0">
+        <div class="min-w-0">
           <p class="text-text-muted text-sm uppercase tracking-wider mb-4">What you wake up to</p>
           <div class="rounded-xl border border-dark-700/60 bg-dark-800/50 p-6 font-mono text-xs leading-relaxed overflow-x-auto">
             <!-- A real run from archflow-studio's own .archflow/autopilot/2026-09-17-1.yaml,
@@ -809,6 +863,9 @@
   <section id="start" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Where to start</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
           Start from wherever you already are
         </h2>
@@ -912,12 +969,14 @@
   <section id="how-it-works" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-10">
-        <p class="text-text-muted text-sm uppercase tracking-wider mb-4">What&rsquo;s underneath</p>
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">How it works</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
           One agent per job. Files as handoffs. Phases as guardrails.
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Each phase names the problem it fixes and the agents that fix it. Nothing moves forward without your approval.
+          Each agent is scoped to one job and loads only what that job needs. They hand off through files in your repo, such as the API contract, so the work diffs in a pull request. Nothing moves forward without your approval.
         </p>
       </div>
 
@@ -999,6 +1058,9 @@
   <section id="commands" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Commands</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight">
           Three commands, most days.
         </h2>
@@ -1062,6 +1124,9 @@
   <section id="objections" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Questions</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight">
           The three questions everyone asks
         </h2>
@@ -1192,6 +1257,9 @@
   <section id="blog" class="relative py-14 md:py-20">
     <div class="max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Blog</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
           Working notes on building with coding agents
         </h2>
@@ -1239,6 +1307,9 @@
 
     <div class="relative max-w-container mx-auto px-6">
       <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Install</span>
+        </div>
         <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight mb-4">
           One command to install
         </h2>
