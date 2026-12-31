@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "Archflow vs BMAD-METHOD"
-description: "Archflow and BMAD-METHOD compared for teams choosing a spec-driven workflow. Archflow reads the repository once and keeps the plan in Git. BMAD investigates per change and keeps setup light. Here is how to pick."
+description: "Archflow vs BMAD-METHOD for a codebase you already have. Archflow reads the repo once and keeps the plan in Git. BMAD investigates per change. How to pick."
 permalink: /compare/archflow-vs-bmad/
 heading: "Archflow vs BMAD-METHOD: which one for a codebase you already have?"
 eyebrow: "Comparison"

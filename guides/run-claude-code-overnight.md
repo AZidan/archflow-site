@@ -2,7 +2,7 @@
 layout: guide
 title: "Running Claude Code overnight"
 heading: "How to run Claude Code overnight and wake up to work you can review"
-description: "What actually stops an unattended Claude Code run, how to set Claude Code up for one, and how /archflow:autopilot asks its questions before you leave, parks the ones it meets at 3am, and stops short of main."
+description: "What stops an unattended Claude Code run, how to set one up, and how /archflow:autopilot asks its questions first, parks new ones and stops short of main."
 permalink: /guides/run-claude-code-overnight/
 last_checked: "2026-12-11"
 image: "/assets/video/studio-release-poster.jpg"

@@ -21,7 +21,7 @@ import yaml
 SITE = Path(__file__).resolve().parents[1]
 
 # The complete published markdown surface. Adding to it is a deliberate act.
-PUBLISHED_MD = {"guides", "compare", "reference"}
+PUBLISHED_MD = {"guides", "compare", "reference", "blog"}
 
 # Repository files that sit at the root and must never be published.
 NOT_PUBLISHED = {"README.md", "LICENSE", "tests", "Gemfile", "Gemfile.lock", "vendor", ".bundle"}

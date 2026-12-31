@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "Archflow vs gstack"
-description: "Archflow and gstack compared for teams choosing an agent workflow. Archflow reads the repository once and keeps the plan in Git, where the whole team can see it. gstack keeps its memory per person and reviews hard. Here is how to pick."
+description: "Archflow vs gstack. Archflow reads the repo once and keeps the plan in Git for the whole team. gstack keeps memory per person and reviews hard. How to pick."
 permalink: /compare/archflow-vs-gstack/
 heading: "Archflow vs gstack: which one for a codebase you already have?"
 eyebrow: "Comparison"
