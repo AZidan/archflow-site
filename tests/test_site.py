@@ -48,11 +48,12 @@ def test_no_stray_markdown_at_the_root():
 
 
 def test_only_the_published_directories_publish_markdown():
-    ex = excludes() | {"_site", ".git", ".github", ".pytest_cache"}
+    ex = excludes() | {"_site"}
     unexpected = []
     for path in SITE.rglob("*.md"):
         rel = path.relative_to(SITE)
-        if rel.parts[0] in ex:
+        # Jekyll never publishes a folder whose name starts with a dot.
+        if rel.parts[0] in ex or rel.parts[0].startswith("."):
             continue
         if rel.parts[0] not in PUBLISHED_MD:
             unexpected.append(str(rel))
