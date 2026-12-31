@@ -2,13 +2,16 @@
 layout: guide
 title: Catch missed acceptance criteria in AI-generated code
 heading: How to catch the acceptance criteria your coding agent missed
-description: A three-record fixture exposes three ways a filtered export can be wrong while its tests pass. Run it yourself, or make it part of an independent acceptance review.
+description: "A three-record fixture exposes three ways a filtered export can be wrong while its tests pass. Run it yourself, or add an independent acceptance review."
 eyebrow: Guide
 permalink: /blog/ai-coding-acceptance-criteria/
 image: /assets/blog/ai-coding-acceptance-criteria.png
 image_width: 1200
 image_height: 630
 published_on: 2026-12-11
+video_key: "acceptance"
+video_duration: "PT1M20S"
+video_name: "Tests pass and the Archflow acceptance reviewer rejects the story"
 ---
 
 Your coding agent says: "Export implemented. Tests pass." You click Download and a CSV opens. Do you accept the story?

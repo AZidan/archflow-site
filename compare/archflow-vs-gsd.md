@@ -3,7 +3,7 @@ layout: guide
 title: "Archflow vs GSD (Get Shit Done)"
 heading: "Archflow vs GSD: which one when the work has to outlive the session?"
 eyebrow: "Comparison"
-description: "Archflow and GSD compared for teams choosing a spec-driven workflow. Archflow binds a frontend and a backend agent to one API contract, ships in releases and runs unattended overnight. GSD keeps the session lean with one simple loop. Here is how to pick."
+description: "Archflow vs GSD. Archflow binds frontend and backend agents to one API contract and ships in releases. GSD keeps the session lean with one loop. How to pick."
 permalink: /compare/archflow-vs-gsd/
 last_checked: "2026-12-30"
 image: "/assets/video/studio-release-poster.jpg"

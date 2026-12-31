@@ -1,6 +1,6 @@
 ---
 layout: guide
-title: "CLAUDE.md and AGENTS.md: moving a feature from Claude Code to Codex"
+title: "CLAUDE.md and AGENTS.md: from Claude Code to Codex"
 heading: How to continue a Claude Code feature in Codex without losing the decision
 description: Share instructions through AGENTS.md, write a handoff note that survives the switch, then try the same handoff with project files both tools already read.
 eyebrow: Guide

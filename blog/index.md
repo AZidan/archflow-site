@@ -1,6 +1,6 @@
 ---
 layout: guide
-title: Archflow blog
+title: "Blog: building software with AI coding agents"
 heading: Working notes on building software with coding agents
 description: Worked examples for onboarding an existing codebase, keeping decisions across sessions and tools, and checking what a coding agent says it finished.
 eyebrow: Blog

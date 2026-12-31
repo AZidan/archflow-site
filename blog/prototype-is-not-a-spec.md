@@ -2,7 +2,7 @@
 layout: guide
 title: Why a vibe-coded prototype is not a spec
 heading: Your AI-generated prototype is still a handoff
-description: One team replaced Figma with AI-generated HTML screens to help engineers move faster. Weeks later they were still finding gaps. Here is what a demo loses and what to hand over instead.
+description: "One team replaced Figma with AI-generated HTML screens. Weeks later they were still finding gaps. What a demo loses, and what to hand over instead."
 eyebrow: Perspective
 permalink: /blog/prototype-is-not-a-spec/
 image: /assets/blog/prototype-is-not-a-spec.png

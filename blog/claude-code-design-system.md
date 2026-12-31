@@ -2,13 +2,16 @@
 layout: guide
 title: How to make Claude Code follow your design system
 heading: How to make Claude Code follow your existing design system
-description: Give Claude Code tokens, a working component and a failure state to copy. Then compare that with a design system recovered from your code once and reused for every story.
+description: "Give Claude Code tokens, a working component and a failure state to copy. Then compare a design system recovered from your code once and reused."
 eyebrow: Guide
 permalink: /blog/claude-code-design-system/
 image: /assets/blog/claude-code-design-system.png
 image_width: 1200
 image_height: 630
 published_on: 2026-12-01
+video_key: "design"
+video_duration: "PT1M27S"
+video_name: "A story waiting on design gets its screens from the project design system in Archflow Studio"
 ---
 
 The quickest way to spot a generated page inside an established app is to interact with it. Change the default item in a list and watch. Does the badge move at once, or wait for the server? If the request fails, does the old badge come back?

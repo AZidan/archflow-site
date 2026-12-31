@@ -3,7 +3,7 @@ layout: guide
 title: "A Spec Kit alternative for existing codebases"
 heading: "Looking for a Spec Kit alternative for a codebase you already have?"
 eyebrow: "Comparison"
-description: "Spec Kit specifies the change you are about to make. Archflow first reconstructs the system you already have: API contract, design system, roadmap and release history. Here is what each does with an existing codebase, and how to pick."
+description: "Spec Kit specifies the change you are about to make. Archflow first reconstructs the system you have: API contract, design system, roadmap. How to pick."
 permalink: /compare/spec-kit-alternative/
 last_checked: "2026-12-30"
 image: "/assets/video/studio-onboard-poster.jpg"

@@ -2,7 +2,7 @@
 layout: guide
 title: How to reduce AI code review cycles
 heading: How to reduce AI code review cycles without dropping a reviewer
-description: Most review round trips repeat a question the first round could have answered. Sort your reopened pull requests into three causes, then give each question an owner.
+description: "Most review round trips repeat a question the first round could have answered. Sort reopened pull requests into three causes and give each an owner."
 eyebrow: Guide
 permalink: /blog/reduce-ai-code-review-cycles/
 image: /assets/blog/reduce-ai-code-review-cycles.png

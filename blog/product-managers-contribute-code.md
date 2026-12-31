@@ -9,6 +9,9 @@ image: /assets/blog/product-managers-contribute-code.png
 image_width: 1200
 image_height: 630
 published_on: 2026-12-18
+video_key: "contribute"
+video_duration: "PT1M56S"
+video_name: "A small story started from Archflow Studio, built, reviewed and left on a branch"
 ---
 
 The word to listen for in a stakeholder interview is "except".

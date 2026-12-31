@@ -29,9 +29,13 @@ symbol, `codemap show` gives a file's shape, and the agent then reads only the l
 On a real codebase that cuts token consumption on navigation by roughly 60-80%, which is the
 difference between a story that fits in one context window and one that does not.
 
+<!--email_off-->
+
 ```bash
 pip install "git+https://github.com/AZidan/codemap.git@v1.3.1"
 ```
+
+<!--/email_off-->
 
 Archflow works without it. Every agent falls back to ordinary file search, and you will simply pay
 more tokens per story. Run `/archflow:doctor` to see what is installed.

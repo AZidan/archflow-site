@@ -2,13 +2,16 @@
 layout: guide
 title: How to find conflicting product requirements before coding
 heading: How to find conflicting product requirements before anyone writes code
-description: Two clear requirements can give one customer two answers. Find that customer by hand, then repeat the search against a record of what your product has already shipped.
+description: "Two clear requirements can give one customer two answers. Find that customer by hand, then search a record of what your product has already shipped."
 eyebrow: Guide
 permalink: /blog/contradictory-product-requirements/
 image: /assets/blog/contradictory-product-requirements.png
 image_width: 1200
 image_height: 630
 published_on: 2026-12-04
+video_key: "conflict"
+video_duration: "PT1M55S"
+video_name: "Archflow Studio flags a new requirement that contradicts a shipped one"
 ---
 
 A member pays for a personal plan, joins a company workspace, and is removed from the company two weeks before the personal plan expires. Can they sign in tomorrow?
