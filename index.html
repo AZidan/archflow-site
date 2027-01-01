@@ -361,6 +361,7 @@
           <a href="#studio" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Studio</a>
           <a href="#autopilot" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Autopilot</a>
           <a href="#how-it-works" class="hidden lg:block px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg whitespace-nowrap hover:bg-dark-800/60 transition-colors duration-200">How it works</a>
+          <a href="reference/installation/" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Docs</a>
           <a href="blog/" class="px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Blog</a>
           <!-- "How it works" and "Questions" are lg-only: the md row is full without them. -->
           <a href="#objections" class="hidden lg:block px-3 py-2 text-sm text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60 transition-colors duration-200">Questions</a>
@@ -397,6 +398,7 @@
       <a href="#studio" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Studio</a>
       <a href="#autopilot" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Autopilot</a>
       <a href="#how-it-works" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">How it works</a>
+      <a href="reference/installation/" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Docs</a>
       <a href="blog/" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Blog</a>
       <a href="#objections" class="block px-3 py-3 text-base text-text-secondary hover:text-text-primary rounded-lg hover:bg-dark-800/60">Questions</a>
     </div>
@@ -433,11 +435,14 @@
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9.75a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/></svg>
             Copy install command
           </button>
-          <a href="https://www.youtube.com/watch?v=sc2qEDnDeP0" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-xl border border-dark-700 text-text-secondary font-heading font-500 text-base hover:border-accent/30 hover:text-text-primary transition-all duration-300 inline-flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            Watch the 59-second overview
+<a href="#demo-verification" data-ph="hero_reviewer_demo" class="px-8 py-3.5 rounded-xl border border-dark-700 text-text-secondary font-heading font-500 text-base hover:border-accent/30 hover:text-text-primary transition-all duration-300 inline-flex items-center gap-2">
+            See what the reviewer caught
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 6l6 6-6 6M5 12h14"/></svg>
           </a>
         </div>
+        <p class="mt-4 text-sm">
+          <a href="https://www.youtube.com/watch?v=sc2qEDnDeP0" target="_blank" rel="noopener" class="text-text-muted hover:text-text-primary underline underline-offset-2">or watch the 59-second overview</a>
+        </p>
 
         <!-- Commands in the hero: the already-convinced visitor shouldn't have to
              scroll ten sections to reach #install. -->
@@ -488,20 +493,29 @@
   <section class="relative">
     <div class="section-divider"></div>
     <div class="max-w-container mx-auto px-6 py-12">
-      <div class="fade-in grid grid-cols-1 gap-6 md:gap-8 max-w-2xl mx-auto">
-        <!-- ONE figure, by decision (S9-04 D8). Source: sum of daily clone_uniques
-             in metrics/traffic.csv on origin/main, 2026-08-16 to 2026-10-02 = 1,131,
-             counted as one project per unique clone. Daily uniques double-count
-             repeat cloners, so this is an upper bound. Re-take it from that file
-             before changing it; do not add other figures beside it. -->
-        <div class="text-center">
-          <div class="font-heading text-2xl md:text-3xl font-700 text-text-primary">1,100+</div>
-          <div class="text-text-muted text-sm mt-1">projects running Archflow</div>
+      <!-- The project-count figure that stood here was removed on 2027-01-01: it
+           was a sum of daily unique cloners, an upper bound that includes
+           automation, and its label claimed more than that measures. Do not put
+           a count back unless it is something a visitor could check. -->
+      <!-- Three facts a visitor can check, each answering a real hesitation:
+           cost, privacy, and whether the author uses it. "MIT" is said of the
+           framework only; Studio's licence is not stated here. -->
+      <dl class="fade-in grid sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto text-center">
+        <div>
+          <dt class="font-heading text-base text-text-primary">Open source</dt>
+          <dd class="text-text-muted text-sm mt-1 leading-relaxed">The framework is MIT licensed. Plain Markdown and YAML you can read and fork.</dd>
         </div>
-      </div>
-      <p class="text-text-muted text-xs text-center mt-5 leading-relaxed max-w-2xl mx-auto">
+        <div>
+          <dt class="font-heading text-base text-text-primary">Runs on your machine</dt>
+          <dd class="text-text-muted text-sm mt-1 leading-relaxed">No account and no hosted service. Your code stays where it is.</dd>
+        </div>
+        <div>
+          <dt class="font-heading text-base text-text-primary">Built with itself</dt>
+          <dd class="text-text-muted text-sm mt-1 leading-relaxed"><a href="https://github.com/AZidan/archflow/tree/main/.archflow" target="_blank" rel="noopener" class="text-text-secondary hover:text-text-primary underline underline-offset-2">This repo</a> and Studio are planned and shipped with Archflow.</dd>
+        </div>
+      </dl>
+      <p class="fade-in text-text-muted text-xs text-center mt-8 leading-relaxed max-w-2xl mx-auto">
         Stacks Archflow has been used on include NestJS, Next.js, Frappe/ERPNext, FastAPI, Remix and Firebase.
-        <a href="https://github.com/AZidan/archflow/tree/main/.archflow" target="_blank" rel="noopener" class="text-text-secondary hover:text-text-primary underline underline-offset-2">This repo runs on it too.</a>
       </p>
       <!-- Live star count. Its own line, hidden until the fetch resolves, so a
            rate-limited or offline request leaves no empty slot behind. -->
@@ -671,8 +685,52 @@
         </li>
       </ol>
       <p class="fade-in text-text-secondary text-base text-center mt-10 max-w-2xl mx-auto leading-relaxed">
-        <span class="text-text-primary font-medium">Does this take longer?</span> Sometimes. The fair clock stops at a change your team accepts.
+        <span class="text-text-primary font-medium">Does this take longer?</span> Sometimes, and for a small, disposable change the extra checks are not worth it. The fair clock stops at a change your team accepts.
         <span class="block mt-2"><a href="blog/measure-ai-coding-productivity/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How to measure it<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></span>
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ============================================ -->
+  <!-- CONTRIBUTE                                                              -->
+  <!-- Three lines, not three pages: there are no customer accounts to fill    -->
+  <!-- audience pages yet. The recording is the fourth tab in #demos. Every    -->
+  <!-- claim here ends at engineering review.                                  -->
+  <!-- ============================================ -->
+  <section id="contribute" class="relative py-14 md:py-20">
+    <div class="max-w-container mx-auto px-6">
+      <div class="fade-in text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
+          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Contribute</span>
+        </div>
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
+          Let the person who knows make the change.
+        </h2>
+        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+          The plan, the contract and the design system are in the repo, so the work is no longer only an engineer&rsquo;s to start.
+        </p>
+      </div>
+      <div class="fade-in grid md:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto">
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Product managers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Write the criteria, see where they collide with what shipped, and take a scoped change to a reviewable branch.</p>
+          <a href="blog/product-managers-contribute-code/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How PMs can contribute code<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Designers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Fix the interaction in the real app, inside the design system the repo already follows.</p>
+          <a href="blog/designer-pull-request/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">A designer&rsquo;s first pull request<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+        <div>
+          <h3 class="font-heading text-lg text-text-primary mb-2">Engineers</h3>
+          <p class="text-text-secondary text-base leading-relaxed mb-3">Review a branch that arrives with its story, its test results and its acceptance report. The merge stays yours.</p>
+          <a href="blog/reduce-ai-code-review-cycles/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Reduce AI code review cycles<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <p class="fade-in text-center mt-10">
+        <a href="blog/why-i-built-archflow/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Not a vibe: why I built Archflow<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
       </p>
     </div>
   </section>
@@ -747,47 +805,6 @@
            class="text-accent-light hover:underline">What is sent</a>.
         </p>
       </details>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ============================================ -->
-  <!-- CONTRIBUTE                                                              -->
-  <!-- Three lines, not three pages: there are no customer accounts to fill    -->
-  <!-- audience pages yet. The recording is the fourth tab in #demos. Every    -->
-  <!-- claim here ends at engineering review.                                  -->
-  <!-- ============================================ -->
-  <section id="contribute" class="relative py-14 md:py-20">
-    <div class="max-w-container mx-auto px-6">
-      <div class="fade-in text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full border border-accent/30 bg-accent/10">
-          <span class="font-heading text-xs font-600 text-accent-light uppercase tracking-wider">Contribute</span>
-        </div>
-        <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-700 leading-tight tracking-tight max-w-3xl mx-auto">
-          Let the person who knows make the change.
-        </h2>
-        <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          The plan, the contract and the design system are in the repo, so the work is no longer only an engineer&rsquo;s to start.
-        </p>
-      </div>
-      <div class="fade-in grid md:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto">
-        <div>
-          <h3 class="font-heading text-lg text-text-primary mb-2">Product managers</h3>
-          <p class="text-text-secondary text-base leading-relaxed mb-3">Write the criteria, see where they collide with what shipped, and take a scoped change to a reviewable branch.</p>
-          <a href="blog/product-managers-contribute-code/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">How PMs can contribute code<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-        </div>
-        <div>
-          <h3 class="font-heading text-lg text-text-primary mb-2">Designers</h3>
-          <p class="text-text-secondary text-base leading-relaxed mb-3">Fix the interaction in the real app, inside the design system the repo already follows.</p>
-          <a href="blog/designer-pull-request/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">A designer&rsquo;s first pull request<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-        </div>
-        <div>
-          <h3 class="font-heading text-lg text-text-primary mb-2">Engineers</h3>
-          <p class="text-text-secondary text-base leading-relaxed mb-3">Review a branch that arrives with its story, its test results and its acceptance report. The merge stays yours.</p>
-          <a href="blog/reduce-ai-code-review-cycles/" class="inline-flex items-center gap-1.5 text-sm text-accent-light hover:underline">Reduce AI code review cycles<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -976,7 +993,7 @@
           One agent per job. Files as handoffs. Phases as guardrails.
         </h2>
         <p class="text-text-secondary text-lg leading-relaxed max-w-2xl mx-auto mt-5">
-          Each agent is scoped to one job and loads only what that job needs. They hand off through files in your repo, such as the API contract, so the work diffs in a pull request. Nothing moves forward without your approval.
+          Each agent is scoped to one job and loads only what that job needs. They hand off through files in your repo, such as the API contract, so the work diffs in a pull request. In full mode nothing moves forward without your approval. Quick mode records the same gates without blocking, and the merge to <span class="font-mono text-base">main</span> is yours in both.
         </p>
       </div>
 
@@ -1595,9 +1612,27 @@
         });
         if (focus) tab.focus();
       }
+      // Shareable names for each recording: /#demo-verification and so on.
+      const SLUGS = { verification: 'acceptance', 'design-system': 'design', requirements: 'conflict', 'product-contribution': 'contribute' };
+      const slugOf = (t) => Object.keys(SLUGS).find((k) => 'demo-tab-' + SLUGS[k] === t.id);
+      window.archflowSelectDemo = function (slug) {
+        const t = SLUGS[slug] && document.getElementById('demo-tab-' + SLUGS[slug]);
+        if (t) select(t);
+        return !!t;
+      };
+      function fromHash(instant) {
+        if (location.hash.indexOf('#demo-') !== 0 || !window.archflowSelectDemo(location.hash.slice(6))) return false;
+        document.querySelectorAll('.fade-in').forEach((el) => el.classList.add('visible'));
+        const land = () => document.getElementById('demos').scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
+        requestAnimationFrame(land);
+        if (instant) window.addEventListener('load', () => requestAnimationFrame(land), { once: true });
+        return true;
+      }
+      window.addEventListener('hashchange', () => fromHash(false));
       tabs.forEach((t, i) => {
         t.addEventListener('click', () => {
           select(t);
+          history.replaceState(null, '', '#demo-' + slugOf(t));
           try { posthog.capture('demo_tab_selected', { demo: t.id.replace('demo-tab-', '') }); } catch (e) {}
         });
         t.addEventListener('keydown', (e) => {
@@ -1607,7 +1642,7 @@
           select(tabs[(i + d + tabs.length) % tabs.length], true);
         });
       });
-      select(tabs[0]);
+      if (!fromHash(true)) select(tabs[0]);
     })();
 
     // ============================================================
@@ -1694,14 +1729,23 @@
         const href = this.getAttribute('href');
         e.preventDefault();
         // A bare "#" (the nav logo) is not a valid selector: scroll to top.
+        // preventDefault also stops the browser updating the address, so a
+        // reader could not copy a link to the section they were on. Put it back.
         if (href === '#') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+          history.pushState(null, '', location.pathname + location.search);
           return;
         }
         let target = null;
-        try { target = document.querySelector(href); } catch (err) { return; }
+        // #demo-<name> is one recording in the demo player, not an element.
+        if (href.indexOf('#demo-') === 0 && window.archflowSelectDemo && window.archflowSelectDemo(href.slice(6))) {
+          target = document.getElementById('demos');
+        } else {
+          try { target = document.querySelector(href); } catch (err) { return; }
+        }
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', href);
         }
       });
     });
