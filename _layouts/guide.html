@@ -41,13 +41,17 @@
       } catch (e) {}
     })();
   </script>
-  <!-- Article structured data on every guide and comparison page. Every value
+  <!-- Article structured data on every page this layout renders. Every value
        comes from the front matter, so it cannot disagree with the visible page.
-       dateModified only appears where a page states when it was last checked. -->
+       dateModified only appears where a page states when it was last checked.
+       Types are the ones Google reads for articles (Article, BlogPosting); it
+       does not list TechArticle. `about` is SoftwareSourceCode, the only type
+       schema.org allows codeRepository on, and not SoftwareApplication, which
+       Google only accepts with a rating or reviews. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "{% if page.blog_hub %}CollectionPage{% elsif page.published_on %}BlogPosting{% else %}TechArticle{% endif %}",
+    "@type": "{% if page.blog_hub %}CollectionPage{% elsif page.published_on %}BlogPosting{% else %}Article{% endif %}",
     {% if page.published_on %}"datePublished": {{ page.published_on | jsonify }},{% endif %}
     "headline": {{ page.heading | default: page.title | jsonify }},
     "description": {{ page.description | jsonify }},
@@ -59,7 +63,7 @@
     "author": { "@type": "Person", "name": "Abd Allah Zidan" },
     "publisher": { "@type": "Organization", "name": "Archflow", "url": "https://archflowai.dev/" },
     "about": {
-      "@type": "SoftwareApplication",
+      "@type": "SoftwareSourceCode",
       "name": "Archflow",
       "url": "https://archflowai.dev/",
       "codeRepository": "https://github.com/AZidan/archflow"

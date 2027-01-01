@@ -225,3 +225,43 @@ def test_the_guide_and_homepage_name_the_generic_host():
     (row,) = [l for l in guide.splitlines() if l.startswith("| ") and "`$archflow-studio`" in l]
     assert "AGENTS.md" in row
     assert "AGENTS.md + Agent Skills agent composes each prompt" in INDEX.read_text()
+
+
+# --------------------------------------------------------------------------
+# Structured data
+#
+# On 1 January 2027 Ahrefs flagged schema.org and Google rich-result errors on
+# all 28 pages with JSON-LD: codeRepository sat on SoftwareApplication (schema.org
+# allows it only on SoftwareSourceCode), and the nested SoftwareApplication had
+# no rating or reviews, which Google requires for that type. Guides, comparisons
+# and reference pages were also TechArticle, which Google does not list among
+# its article types, so they read as articles with no Article schema.
+# --------------------------------------------------------------------------
+
+GOOGLE_ARTICLE_TYPES = {"Article", "BlogPosting", "NewsArticle"}
+
+
+def jsonld_blocks(text):
+    return re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+
+
+def test_layout_uses_article_types_google_reads():
+    layout = LAYOUT.read_text()
+    types = set(re.findall(r"\b(TechArticle|Article|BlogPosting|NewsArticle)\b", jsonld_blocks(layout)[0]))
+    assert types <= GOOGLE_ARTICLE_TYPES, f"layout article types {types} include one Google does not read"
+
+
+def test_code_repository_only_on_source_code():
+    for path in (LAYOUT, INDEX):
+        for block in jsonld_blocks(path.read_text()):
+            # Liquid in the layout means it is not JSON, so check the text.
+            for m in re.finditer(r'"@type":\s*"([A-Za-z]+)"(?:(?!"@type").)*?"codeRepository"', block, re.S):
+                assert m.group(1) == "SoftwareSourceCode", (
+                    f"{path.name}: codeRepository on {m.group(1)}; schema.org allows it only on SoftwareSourceCode"
+                )
+
+
+def test_no_nested_software_application_in_articles():
+    """Google validates a SoftwareApplication anywhere on the page and wants a rating or reviews."""
+    article = jsonld_blocks(LAYOUT.read_text())[0]
+    assert "SoftwareApplication" not in article
