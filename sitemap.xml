@@ -5,15 +5,16 @@
   does not. If the guide set grows past a handful, add jekyll-sitemap instead of
   maintaining this by hand.
 
-  lastmod is the date of the page's last content change (its last commit), so
+  lastmod is the date of the page's last content change (its last commit that changed the page, not the commit that moved the site
+  into this repository), so
   search engines know which pages to recrawl. Update it when you edit a page;
-  tests/test_site_publishing.py checks every URL has one and every published
+  tests/test_site.py checks every URL has one and every published
   page is listed.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://archflowai.dev/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -43,37 +44,37 @@
   </url>
   <url>
     <loc>https://archflowai.dev/compare/archflow-vs-bmad/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://archflowai.dev/compare/archflow-vs-gstack/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://archflowai.dev/guides/run-claude-code-overnight/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://archflowai.dev/compare/archflow-vs-gsd/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://archflowai.dev/compare/spec-kit-alternative/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://archflowai.dev/reference/installation/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -107,16 +108,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://archflowai.dev/blog/claude-code-design-system/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/product-managers-contribute-code/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/ai-coding-acceptance-criteria/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/contradictory-product-requirements/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/claude-code-to-codex/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/onboard-ai-large-codebase/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/measure-ai-coding-productivity/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/reduce-ai-code-review-cycles/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/designer-pull-request/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/why-i-built-archflow/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/prototype-is-not-a-spec/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://archflowai.dev/blog/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/claude-code-design-system/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/product-managers-contribute-code/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/ai-coding-acceptance-criteria/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/contradictory-product-requirements/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/claude-code-to-codex/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/onboard-ai-large-codebase/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/measure-ai-coding-productivity/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/reduce-ai-code-review-cycles/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/designer-pull-request/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/why-i-built-archflow/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/prototype-is-not-a-spec/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://archflowai.dev/blog/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
